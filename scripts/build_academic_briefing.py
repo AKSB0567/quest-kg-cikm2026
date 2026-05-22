@@ -23,7 +23,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Inches, Pt
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "paper" / "QUEST_KG_Academic_Positioning.docx"
+OUT = ROOT / "paper" / "Strength_of_Methodology.docx"
 
 
 def add_h(doc, text, level=1):
