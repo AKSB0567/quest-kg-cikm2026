@@ -1,0 +1,17 @@
+QUEST-KG local overnight run
+============================================================
+Started:        2026-05-18 01:01:21
+Now:            2026-05-18 09:31:49
+Elapsed:        8:30:28
+ETA (rough):    1 day, 7:11:43
+Current:        orgaccess / cok
+Done:           6/28
+
+Grid (dataset \ method):
+dataset           quest_kg  quest_kg_llm   vanilla_rag      graphrag          tog1          tog2           cok
+orgaccess           0.933        0.933        0.897        0.903        0.848        0.851       RUNNING
+icews18                  -             -             -             -             -             -             -
+webqsp                   -             -             -             -             -             -             -
+cwq                      -             -             -             -             -             -             -
+
+(EM > 0 = method produced matched predictions; `-` = pending; `err` = run errored)

@@ -1,0 +1,1700 @@
+[05:19:10] Importing deps...
+[05:21:18] torch=2.10.0+cu126, cuda=True
+[05:21:18] device: NVIDIA GeForce GTX 1080 Ti (11.0 GB)
+[05:21:18] Loading encoder sentence-transformers/all-MiniLM-L6-v2 ...
+[05:22:35]   encoder ready on cuda
+[05:22:35] 
+=== Dataset: orgaccess ===
+[05:22:35]   {'name': 'orgaccess', 'task': 'access_control', 'n_triples': 1028, 'n_queries': 750, 'metadata_keys': ['context_schedule', 'n_test']}
+[05:22:35]   building retriever (precompute=True) on 1028 triples ...
+[05:22:40]   retriever ready in 5.1s; entity_emb=(612, 384), edge_emb=(1028, 384)
+[05:22:40]   RUN  quest_kg__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[05:22:41]     OK 1s  EM=0.900  F1=0.900  abst=0.00  lat=13ms
+[05:22:41]   RUN  vanilla_rag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[05:22:41] Loading LLM Qwen/Qwen2.5-1.5B-Instruct on CUDA ...
+[05:22:46]   LLM ready in 4.5s (mem ~2.97 GB)
+[05:24:02]     OK 76s  EM=0.260  F1=0.260  abst=0.00  lat=1525ms
+[05:24:03]   RUN  graphrag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[05:25:22]     OK 79s  EM=0.960  F1=0.960  abst=0.00  lat=1580ms
+[05:25:22]   RUN  tog1__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[05:31:36]     OK 374s  EM=1.000  F1=1.000  abst=0.00  lat=7476ms
+[05:31:36]   RUN  tog2__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[05:38:46]     OK 431s  EM=1.000  F1=1.000  abst=0.00  lat=8615ms
+[05:38:47]   RUN  cok__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[05:46:16]     OK 449s  EM=0.920  F1=0.920  abst=0.00  lat=8978ms
+[05:46:16] 
+=== Dataset: icews18 ===
+[05:46:19]   subsetting KG: 419013 -> 20000
+[05:46:19]   {'name': 'icews18', 'task': 'temporal_link_pred', 'n_triples': 20000, 'n_queries': 49545, 'metadata_keys': ['n_train', 'n_valid', 'n_test']}
+[05:46:19]   building retriever (precompute=True) on 20000 triples ...
+[05:46:23]   retriever ready in 3.8s; entity_emb=(5161, 384), edge_emb=(20000, 384)
+[05:46:23]   RUN  quest_kg__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[05:46:24]     OK 1s  EM=0.000  F1=0.000  abst=0.00  lat=12ms
+[05:46:24]   RUN  vanilla_rag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[05:47:40]     OK 73s  EM=0.020  F1=0.020  abst=0.00  lat=1457ms
+[05:47:40]   RUN  graphrag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[05:48:57]     OK 77s  EM=0.000  F1=0.010  abst=0.00  lat=1543ms
+[05:48:57]   RUN  tog1__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[05:55:14]     OK 377s  EM=0.000  F1=0.000  abst=0.00  lat=7535ms
+[05:55:14]   RUN  tog2__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[06:02:46]     OK 452s  EM=0.000  F1=0.000  abst=0.00  lat=9039ms
+[06:02:47]   RUN  cok__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[06:10:24]     OK 457s  EM=0.000  F1=0.000  abst=0.00  lat=9143ms
+[06:10:24] 
+=== Dataset: webqsp ===
+[06:11:35]   subsetting KG: 2277228 -> 20000
+[06:11:35]   {'name': 'webqsp', 'task': 'qa', 'n_triples': 20000, 'n_queries': 1628, 'metadata_keys': ['split', 'hf_source']}
+[06:11:35]   building retriever (precompute=True) on 20000 triples ...
+[06:11:42]   retriever ready in 6.9s; entity_emb=(8941, 384), edge_emb=(20000, 384)
+[06:11:42]   RUN  quest_kg__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[06:11:43]     OK 1s  EM=0.000  F1=0.023  abst=0.00  lat=23ms
+[06:11:43]   RUN  vanilla_rag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[06:12:52]     OK 63s  EM=0.080  F1=0.196  abst=0.00  lat=1268ms
+[06:12:53]   RUN  graphrag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[06:14:07]     OK 74s  EM=0.060  F1=0.160  abst=0.00  lat=1487ms
+[06:14:07]   RUN  tog1__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[06:25:12]     OK 665s  EM=0.000  F1=0.111  abst=0.00  lat=13298ms
+[06:25:13]   RUN  tog2__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[06:37:02]     OK 710s  EM=0.000  F1=0.117  abst=0.00  lat=14190ms
+[06:37:02]   RUN  cok__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[06:49:48]     OK 765s  EM=0.020  F1=0.181  abst=0.00  lat=15305ms
+[06:49:48] 
+=== Dataset: cwq ===
+[06:54:21]   subsetting KG: 2294264 -> 20000
+[06:54:22]   {'name': 'cwq', 'task': 'qa', 'n_triples': 20000, 'n_queries': 3531, 'metadata_keys': ['split', 'hf_source']}
+[06:54:22]   building retriever (precompute=True) on 20000 triples ...
+[06:56:09] Importing deps...
+[06:56:33] torch=2.10.0+cu126, cuda=True
+[06:56:33] device: NVIDIA GeForce GTX 1080 Ti (11.0 GB)
+[06:56:34] Loading encoder sentence-transformers/all-MiniLM-L6-v2 ...
+[06:58:32]   encoder ready on cuda
+[06:58:32] 
+=== Dataset: orgaccess ===
+[06:58:32]   {'name': 'orgaccess', 'task': 'access_control', 'n_triples': 1028, 'n_queries': 750, 'metadata_keys': ['context_schedule', 'n_test', 'n_positives', 'n_negatives', 'interleave_balanced']}
+[06:58:32]   building retriever (precompute=True) on 1028 triples ...
+[06:58:33]   retriever ready in 0.9s; entity_emb=(612, 384), edge_emb=(1028, 384)
+[06:58:33]   SKIP quest_kg__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[06:58:33]   SKIP vanilla_rag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[06:58:33]   SKIP graphrag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[06:58:34]   SKIP tog1__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[06:58:34]   SKIP tog2__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[06:58:34]   SKIP cok__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[06:58:34] 
+=== Dataset: icews18 ===
+[06:58:39]   subsetting KG: 419013 -> 20000
+[06:58:39]   {'name': 'icews18', 'task': 'temporal_link_pred', 'n_triples': 20000, 'n_queries': 49545, 'metadata_keys': ['n_train', 'n_valid', 'n_test']}
+[06:58:39]   building retriever (precompute=True) on 20000 triples ...
+[06:58:44]   retriever ready in 5.2s; entity_emb=(5161, 384), edge_emb=(20000, 384)
+[06:58:44]   SKIP quest_kg__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[06:58:44]   SKIP vanilla_rag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[06:58:44]   SKIP graphrag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[06:58:44]   SKIP tog1__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[06:58:44]   SKIP tog2__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[06:58:44]   SKIP cok__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[06:58:45] 
+=== Dataset: webqsp ===
+[07:00:27]   subsetting KG: 2277228 -> 20000
+[07:00:28]   {'name': 'webqsp', 'task': 'qa', 'n_triples': 20000, 'n_queries': 1628, 'metadata_keys': ['split', 'hf_source']}
+[07:00:28]   building retriever (precompute=True) on 20000 triples ...
+[07:00:37]   retriever ready in 9.3s; entity_emb=(8941, 384), edge_emb=(20000, 384)
+[07:00:37]   SKIP quest_kg__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[07:00:37]   SKIP vanilla_rag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[07:00:37]   SKIP graphrag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[07:00:37]   SKIP tog1__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[07:00:37]   SKIP tog2__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[07:00:37]   SKIP cok__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[07:00:38] 
+=== Dataset: cwq ===
+[07:05:39]   subsetting KG: 2294264 -> 20000
+[07:05:40]   {'name': 'cwq', 'task': 'qa', 'n_triples': 20000, 'n_queries': 3531, 'metadata_keys': ['split', 'hf_source']}
+[07:05:40]   building retriever (precompute=True) on 20000 triples ...
+[07:05:47]   retriever ready in 7.6s; entity_emb=(7277, 384), edge_emb=(20000, 384)
+[07:05:47]   RUN  quest_kg__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[07:05:52]     OK 3s  EM=0.040  F1=0.061  abst=0.00  lat=59ms
+[07:05:52]   RUN  vanilla_rag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[07:05:52] Loading LLM Qwen/Qwen2.5-1.5B-Instruct on CUDA ...
+[07:06:02]   LLM ready in 9.7s (mem ~2.97 GB)
+[07:08:12]     OK 124s  EM=0.160  F1=0.221  abst=0.00  lat=2472ms
+[07:08:13]   RUN  graphrag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[07:10:22]     OK 129s  EM=0.180  F1=0.256  abst=0.00  lat=2577ms
+[07:10:22]   RUN  tog1__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[07:22:21]     OK 719s  EM=0.140  F1=0.203  abst=0.00  lat=14376ms
+[07:22:21]   RUN  tog2__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[07:34:48]     OK 747s  EM=0.160  F1=0.232  abst=0.00  lat=14935ms
+[07:34:49]   RUN  cok__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[07:46:55]     OK 726s  EM=0.120  F1=0.226  abst=0.00  lat=14521ms
+[07:46:56] 
+=== Final pivot ===
+[07:46:56] 
+Long-form table:
+     method   dataset   EM       F1  abst       lat_ms  n err
+   quest_kg orgaccess 0.90 0.900000   0.0    13.305456 50    
+vanilla_rag orgaccess 0.26 0.260000   0.0  1525.355386 50    
+   graphrag orgaccess 0.96 0.960000   0.0  1579.850660 50    
+       tog1 orgaccess 1.00 1.000000   0.0  7475.585556 50    
+       tog2 orgaccess 1.00 1.000000   0.0  8614.869840 50    
+        cok orgaccess 0.92 0.920000   0.0  8977.519294 50    
+   quest_kg   icews18 0.00 0.000000   0.0    11.970934 50    
+vanilla_rag   icews18 0.02 0.020000   0.0  1457.244728 50    
+   graphrag   icews18 0.00 0.010000   0.0  1542.743646 50    
+       tog1   icews18 0.00 0.000000   0.0  7535.487302 50    
+       tog2   icews18 0.00 0.000000   0.0  9039.087822 50    
+        cok   icews18 0.00 0.000000   0.0  9142.528170 50    
+   quest_kg    webqsp 0.00 0.022540   0.0    22.986262 50    
+vanilla_rag    webqsp 0.08 0.195522   0.0  1267.626632 50    
+   graphrag    webqsp 0.06 0.160286   0.0  1487.029000 50    
+       tog1    webqsp 0.00 0.111391   0.0 13297.640500 50    
+       tog2    webqsp 0.00 0.116582   0.0 14190.122088 50    
+        cok    webqsp 0.02 0.180816   0.0 15305.314694 50    
+   quest_kg       cwq 0.04 0.061333   0.0    59.166594 50    
+vanilla_rag       cwq 0.16 0.220861   0.0  2472.002988 50    
+   graphrag       cwq 0.18 0.256389   0.0  2576.710430 50    
+       tog1       cwq 0.14 0.202678   0.0 14376.197222 50    
+       tog2       cwq 0.16 0.231793   0.0 14935.139048 50    
+        cok       cwq 0.12 0.225964   0.0 14521.460588 50    
+[07:46:57] 
+EM pivot:
+dataset       cwq  icews18  orgaccess  webqsp
+method                                       
+cok          0.12     0.00       0.92    0.02
+graphrag     0.18     0.00       0.96    0.06
+quest_kg     0.04     0.00       0.90    0.00
+tog1         0.14     0.00       1.00    0.00
+tog2         0.16     0.00       1.00    0.00
+vanilla_rag  0.16     0.02       0.26    0.08
+[07:46:57] 
+Done. Results in: D:\PhD\CIKM_KG_QUEST\quest-kg-cikm2026\results
+[07:48:22] Importing deps...
+[07:50:08] torch=2.10.0+cu126, cuda=True
+[07:50:08] device: NVIDIA GeForce GTX 1080 Ti (11.0 GB)
+[07:50:08] Loading encoder sentence-transformers/all-MiniLM-L6-v2 ...
+[07:51:50]   encoder ready on cuda
+[07:51:50] 
+=== Dataset: orgaccess ===
+[07:51:51]   {'name': 'orgaccess', 'task': 'access_control', 'n_triples': 1028, 'n_queries': 750, 'metadata_keys': ['context_schedule', 'n_test', 'n_positives', 'n_negatives', 'interleave_balanced']}
+[07:51:51]   building retriever (precompute=True) on 1028 triples ...
+[07:51:51]   retriever ready in 0.9s; entity_emb=(612, 384), edge_emb=(1028, 384)
+[07:51:51]   RUN  quest_kg__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[07:51:53]     OK 1s  EM=0.900  F1=0.900  abst=0.00  lat=19ms
+[07:51:53]   RUN  vanilla_rag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[07:51:53] Loading LLM Qwen/Qwen2.5-1.5B-Instruct on CUDA ...
+[07:51:58]   LLM ready in 5.4s (mem ~2.97 GB)
+[07:53:59]     OK 120s  EM=0.160  F1=0.160  abst=0.00  lat=2403ms
+[07:53:59]   RUN  graphrag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[07:56:05]     OK 126s  EM=0.640  F1=0.640  abst=0.00  lat=2524ms
+[07:56:05]   RUN  tog1__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[08:07:50]     OK 705s  EM=0.500  F1=0.500  abst=0.00  lat=14091ms
+[08:07:50]   RUN  tog2__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[08:20:09]     OK 739s  EM=0.560  F1=0.560  abst=0.00  lat=14779ms
+[08:20:10]   RUN  cok__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[08:32:50]     OK 760s  EM=0.560  F1=0.560  abst=0.00  lat=15201ms
+[08:32:51] 
+=== Dataset: icews18 ===
+[08:32:55]   subsetting KG: 419013 -> 20000
+[08:32:56]   {'name': 'icews18', 'task': 'temporal_link_pred', 'n_triples': 20000, 'n_queries': 49545, 'metadata_keys': ['n_train', 'n_valid', 'n_test']}
+[08:32:56]   building retriever (precompute=True) on 20000 triples ...
+[08:33:03]   retriever ready in 6.9s; entity_emb=(5161, 384), edge_emb=(20000, 384)
+[08:33:03]   RUN  quest_kg__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[08:33:05]     OK 1s  EM=0.000  F1=0.000  abst=0.00  lat=21ms
+[08:33:05]   RUN  vanilla_rag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[08:35:07]     OK 117s  EM=0.020  F1=0.020  abst=0.00  lat=2332ms
+[08:35:07]   RUN  graphrag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[08:37:09]     OK 122s  EM=0.000  F1=0.010  abst=0.00  lat=2439ms
+[08:37:09]   RUN  tog1__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[08:47:32]     OK 622s  EM=0.000  F1=0.000  abst=0.00  lat=12448ms
+[08:47:33]   RUN  tog2__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[08:59:50]     OK 737s  EM=0.000  F1=0.000  abst=0.00  lat=14741ms
+[08:59:51]   RUN  cok__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[09:12:34]     OK 763s  EM=0.000  F1=0.000  abst=0.00  lat=15265ms
+[09:12:36] 
+=== Dataset: webqsp ===
+[09:15:12]   subsetting KG: 2277228 -> 20000
+[09:15:12]   {'name': 'webqsp', 'task': 'qa', 'n_triples': 20000, 'n_queries': 1628, 'metadata_keys': ['split', 'hf_source']}
+[09:15:13]   building retriever (precompute=True) on 20000 triples ...
+[09:15:22]   retriever ready in 9.3s; entity_emb=(8941, 384), edge_emb=(20000, 384)
+[09:15:22]   RUN  quest_kg__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[09:15:24]     OK 2s  EM=0.000  F1=0.023  abst=0.00  lat=42ms
+[09:15:25]   SKIP vanilla_rag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:15:25]   SKIP graphrag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:15:25]   SKIP tog1__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:15:25]   SKIP tog2__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:15:25]   SKIP cok__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:15:25] 
+=== Dataset: cwq ===
+[09:24:49]   subsetting KG: 2294264 -> 20000
+[09:24:49]   {'name': 'cwq', 'task': 'qa', 'n_triples': 20000, 'n_queries': 3531, 'metadata_keys': ['split', 'hf_source']}
+[09:24:50]   building retriever (precompute=True) on 20000 triples ...
+[09:24:58]   retriever ready in 8.5s; entity_emb=(7277, 384), edge_emb=(20000, 384)
+[09:24:58]   SKIP quest_kg__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:24:58]   SKIP vanilla_rag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:24:59]   SKIP graphrag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:24:59]   SKIP tog1__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:24:59]   SKIP tog2__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:24:59]   SKIP cok__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:24:59] 
+=== Final pivot ===
+[09:24:59] 
+Long-form table:
+     method   dataset   EM       F1  abst       lat_ms  n err
+   quest_kg orgaccess 0.90 0.900000   0.0    18.761402 50    
+vanilla_rag orgaccess 0.16 0.160000   0.0  2402.744962 50    
+   graphrag orgaccess 0.64 0.640000   0.0  2523.727340 50    
+       tog1 orgaccess 0.50 0.500000   0.0 14090.536308 50    
+       tog2 orgaccess 0.56 0.560000   0.0 14779.149288 50    
+        cok orgaccess 0.56 0.560000   0.0 15200.907032 50    
+   quest_kg   icews18 0.00 0.000000   0.0    21.455558 50    
+vanilla_rag   icews18 0.02 0.020000   0.0  2331.784556 50    
+   graphrag   icews18 0.00 0.010000   0.0  2439.172692 50    
+       tog1   icews18 0.00 0.000000   0.0 12447.884622 50    
+       tog2   icews18 0.00 0.000000   0.0 14741.136136 50    
+        cok   icews18 0.00 0.000000   0.0 15265.406844 50    
+   quest_kg    webqsp 0.00 0.022540   0.0    41.542634 50    
+vanilla_rag    webqsp 0.08 0.195522   0.0  1267.626632 50    
+   graphrag    webqsp 0.06 0.160286   0.0  1487.029000 50    
+       tog1    webqsp 0.00 0.111391   0.0 13297.640500 50    
+       tog2    webqsp 0.00 0.116582   0.0 14190.122088 50    
+        cok    webqsp 0.02 0.180816   0.0 15305.314694 50    
+   quest_kg       cwq 0.04 0.061333   0.0    59.166594 50    
+vanilla_rag       cwq 0.16 0.220861   0.0  2472.002988 50    
+   graphrag       cwq 0.18 0.256389   0.0  2576.710430 50    
+       tog1       cwq 0.14 0.202678   0.0 14376.197222 50    
+       tog2       cwq 0.16 0.231793   0.0 14935.139048 50    
+        cok       cwq 0.12 0.225964   0.0 14521.460588 50    
+[09:25:01] 
+EM pivot:
+dataset       cwq  icews18  orgaccess  webqsp
+method                                       
+cok          0.12     0.00       0.56    0.02
+graphrag     0.18     0.00       0.64    0.06
+quest_kg     0.04     0.00       0.90    0.00
+tog1         0.14     0.00       0.50    0.00
+tog2         0.16     0.00       0.56    0.00
+vanilla_rag  0.16     0.02       0.16    0.08
+[09:25:01] 
+Done. Results in: D:\PhD\CIKM_KG_QUEST\quest-kg-cikm2026\results
+[09:33:02] Importing deps...
+[09:36:49] torch=2.10.0+cu126, cuda=True
+[09:36:49] device: NVIDIA GeForce GTX 1080 Ti (11.0 GB)
+[09:36:49] Loading encoder sentence-transformers/all-MiniLM-L6-v2 ...
+[09:37:58]   encoder ready on cuda
+[09:37:58] 
+=== Dataset: orgaccess ===
+[09:37:58]   {'name': 'orgaccess', 'task': 'access_control', 'n_triples': 1028, 'n_queries': 750, 'metadata_keys': ['context_schedule', 'n_test', 'n_positives', 'n_negatives', 'interleave_balanced']}
+[09:37:58]   building retriever (precompute=True) on 1028 triples ...
+[09:37:59]   retriever ready in 0.9s; entity_emb=(612, 384), edge_emb=(1028, 384)
+[09:37:59]   RUN  quest_kg__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[09:38:00]     OK 1s  EM=0.900  F1=0.900  abst=0.00  lat=17ms
+[09:38:00]   SKIP vanilla_rag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:38:00]   SKIP graphrag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:38:00]   SKIP tog1__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:38:00]   SKIP tog2__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:38:00]   SKIP cok__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:38:00] 
+=== Dataset: icews18 ===
+[09:38:05]   subsetting KG: 419013 -> 20000
+[09:38:05]   {'name': 'icews18', 'task': 'temporal_link_pred', 'n_triples': 20000, 'n_queries': 49545, 'metadata_keys': ['n_train', 'n_valid', 'n_test']}
+[09:38:05]   building retriever (precompute=True) on 20000 triples ...
+[09:38:11]   retriever ready in 5.9s; entity_emb=(5161, 384), edge_emb=(20000, 384)
+[09:38:12]   RUN  quest_kg__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[09:38:13]     OK 1s  EM=0.000  F1=0.000  abst=0.00  lat=24ms
+[09:38:13]   SKIP vanilla_rag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:38:13]   SKIP graphrag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:38:13]   SKIP tog1__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:38:13]   SKIP tog2__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:38:13]   SKIP cok__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:38:14] 
+=== Dataset: webqsp ===
+[09:39:55]   subsetting KG: 2277228 -> 20000
+[09:39:56]   {'name': 'webqsp', 'task': 'qa', 'n_triples': 20000, 'n_queries': 1628, 'metadata_keys': ['split', 'hf_source']}
+[09:39:56]   building retriever (precompute=True) on 20000 triples ...
+[09:40:05]   retriever ready in 9.0s; entity_emb=(8941, 384), edge_emb=(20000, 384)
+[09:40:05]   RUN  quest_kg__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[09:40:08]     OK 3s  EM=0.000  F1=0.028  abst=0.00  lat=61ms
+[09:40:08]   SKIP vanilla_rag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:40:08]   SKIP graphrag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:40:08]   SKIP tog1__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:40:08]   SKIP tog2__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:40:08]   SKIP cok__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:40:08] 
+=== Dataset: cwq ===
+[09:48:29]   subsetting KG: 2294264 -> 20000
+[09:48:29]   {'name': 'cwq', 'task': 'qa', 'n_triples': 20000, 'n_queries': 3531, 'metadata_keys': ['split', 'hf_source']}
+[09:48:30]   building retriever (precompute=True) on 20000 triples ...
+[09:48:38]   retriever ready in 7.7s; entity_emb=(7277, 384), edge_emb=(20000, 384)
+[09:48:38]   RUN  quest_kg__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[09:48:40]     OK 2s  EM=0.040  F1=0.061  abst=0.00  lat=35ms
+[09:48:40]   SKIP vanilla_rag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:48:40]   SKIP graphrag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:48:40]   SKIP tog1__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:48:40]   SKIP tog2__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:48:40]   SKIP cok__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[09:48:40] 
+=== Final pivot ===
+[09:48:41] 
+Long-form table:
+     method   dataset   EM       F1  abst       lat_ms  n err
+   quest_kg orgaccess 0.90 0.900000   0.0    16.971586 50    
+vanilla_rag orgaccess 0.16 0.160000   0.0  2402.744962 50    
+   graphrag orgaccess 0.64 0.640000   0.0  2523.727340 50    
+       tog1 orgaccess 0.50 0.500000   0.0 14090.536308 50    
+       tog2 orgaccess 0.56 0.560000   0.0 14779.149288 50    
+        cok orgaccess 0.56 0.560000   0.0 15200.907032 50    
+   quest_kg   icews18 0.00 0.000000   0.0    23.697492 50    
+vanilla_rag   icews18 0.02 0.020000   0.0  2331.784556 50    
+   graphrag   icews18 0.00 0.010000   0.0  2439.172692 50    
+       tog1   icews18 0.00 0.000000   0.0 12447.884622 50    
+       tog2   icews18 0.00 0.000000   0.0 14741.136136 50    
+        cok   icews18 0.00 0.000000   0.0 15265.406844 50    
+   quest_kg    webqsp 0.00 0.027540   0.0    61.267860 50    
+vanilla_rag    webqsp 0.08 0.195522   0.0  1267.626632 50    
+   graphrag    webqsp 0.06 0.160286   0.0  1487.029000 50    
+       tog1    webqsp 0.00 0.111391   0.0 13297.640500 50    
+       tog2    webqsp 0.00 0.116582   0.0 14190.122088 50    
+        cok    webqsp 0.02 0.180816   0.0 15305.314694 50    
+   quest_kg       cwq 0.04 0.061333   0.0    34.691030 50    
+vanilla_rag       cwq 0.16 0.220861   0.0  2472.002988 50    
+   graphrag       cwq 0.18 0.256389   0.0  2576.710430 50    
+       tog1       cwq 0.14 0.202678   0.0 14376.197222 50    
+       tog2       cwq 0.16 0.231793   0.0 14935.139048 50    
+        cok       cwq 0.12 0.225964   0.0 14521.460588 50    
+[09:48:43] 
+EM pivot:
+dataset       cwq  icews18  orgaccess  webqsp
+method                                       
+cok          0.12     0.00       0.56    0.02
+graphrag     0.18     0.00       0.64    0.06
+quest_kg     0.04     0.00       0.90    0.00
+tog1         0.14     0.00       0.50    0.00
+tog2         0.16     0.00       0.56    0.00
+vanilla_rag  0.16     0.02       0.16    0.08
+[09:48:43] 
+Done. Results in: D:\PhD\CIKM_KG_QUEST\quest-kg-cikm2026\results
+[09:50:58] Importing deps...
+[09:55:59] torch=2.10.0+cu126, cuda=True
+[09:56:01] device: NVIDIA GeForce GTX 1080 Ti (11.0 GB)
+[09:56:01] Loading encoder sentence-transformers/all-MiniLM-L6-v2 ...
+[10:01:24]   encoder ready on cuda
+[10:01:24] 
+=== Dataset: orgaccess ===
+[10:01:25]   {'name': 'orgaccess', 'task': 'access_control', 'n_triples': 1028, 'n_queries': 750, 'metadata_keys': ['context_schedule', 'n_test', 'n_positives', 'n_negatives', 'interleave_balanced']}
+[10:01:25]   building retriever (precompute=True) on 1028 triples, top_k=32 ...
+[10:02:42]   retriever ready in 76.6s; entity_emb=(612, 384), edge_emb=(1028, 384)
+[10:02:42]   SKIP quest_kg__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[10:02:42]   SKIP vanilla_rag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[10:02:42]   SKIP graphrag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[10:02:42]   SKIP tog1__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[10:02:42]   SKIP tog2__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[10:02:42]   SKIP cok__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[10:02:42] 
+=== Dataset: icews18 ===
+[10:02:47]   subsetting KG: 419013 -> 20000
+[10:02:47]   {'name': 'icews18', 'task': 'temporal_link_pred', 'n_triples': 20000, 'n_queries': 49545, 'metadata_keys': ['n_train', 'n_valid', 'n_test']}
+[10:02:47]   building retriever (precompute=True) on 20000 triples, top_k=32 ...
+[10:02:53]   retriever ready in 5.1s; entity_emb=(5161, 384), edge_emb=(20000, 384)
+[10:02:53]   SKIP quest_kg__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[10:02:53]   SKIP vanilla_rag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[10:02:53]   SKIP graphrag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[10:02:53]   SKIP tog1__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[10:02:53]   SKIP tog2__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[10:02:53]   SKIP cok__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[10:02:53] 
+=== Dataset: webqsp ===
+[10:04:44]   subsetting KG: 2277228 -> 20000
+[10:04:45]   {'name': 'webqsp', 'task': 'qa', 'n_triples': 20000, 'n_queries': 1628, 'metadata_keys': ['split', 'hf_source']}
+[10:04:45]   building retriever (precompute=True) on 20000 triples, top_k=128 ...
+[10:04:54]   retriever ready in 8.9s; entity_emb=(8941, 384), edge_emb=(20000, 384)
+[10:04:54]   RUN  quest_kg__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[10:05:01]     OK 5s  EM=0.000  F1=0.050  abst=0.00  lat=97ms
+[10:05:01]   RUN  vanilla_rag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[10:05:01] Loading LLM Qwen/Qwen2.5-1.5B-Instruct on CUDA ...
+[10:05:12]   LLM ready in 10.5s (mem ~2.97 GB)
+[10:07:33]     OK 135s  EM=0.080  F1=0.196  abst=0.00  lat=2691ms
+[10:07:34]   RUN  graphrag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[10:09:24]     OK 110s  EM=0.060  F1=0.160  abst=0.00  lat=2196ms
+[10:09:24]   RUN  tog1__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[10:20:30]     OK 665s  EM=0.000  F1=0.111  abst=0.00  lat=13305ms
+[10:20:32]   RUN  tog2__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[10:31:31]     OK 659s  EM=0.000  F1=0.117  abst=0.00  lat=13176ms
+[10:31:32]   RUN  cok__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[10:43:30]     OK 718s  EM=0.020  F1=0.181  abst=0.00  lat=14362ms
+[10:43:31] 
+=== Dataset: cwq ===
+[10:47:56]   subsetting KG: 2294264 -> 20000
+[10:47:57]   {'name': 'cwq', 'task': 'qa', 'n_triples': 20000, 'n_queries': 3531, 'metadata_keys': ['split', 'hf_source']}
+[10:47:58]   building retriever (precompute=True) on 20000 triples, top_k=128 ...
+[10:48:07]   retriever ready in 8.3s; entity_emb=(7277, 384), edge_emb=(20000, 384)
+[10:48:07]   RUN  quest_kg__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[10:48:12]     OK 2s  EM=0.000  F1=0.037  abst=0.00  lat=44ms
+[10:48:12]   RUN  vanilla_rag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[10:50:12]     OK 114s  EM=0.160  F1=0.221  abst=0.00  lat=2276ms
+[10:50:12]   RUN  graphrag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[10:52:21]     OK 128s  EM=0.180  F1=0.256  abst=0.00  lat=2569ms
+[10:52:21]   RUN  tog1__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[11:03:51]     OK 690s  EM=0.140  F1=0.203  abst=0.00  lat=13797ms
+[11:03:52]   RUN  tog2__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[11:15:48]     OK 716s  EM=0.160  F1=0.232  abst=0.00  lat=14317ms
+[11:15:48]   RUN  cok__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[11:28:21]     OK 747s  EM=0.120  F1=0.226  abst=0.00  lat=14934ms
+[11:28:22] 
+=== Final pivot ===
+[11:28:22] 
+Long-form table:
+     method   dataset   EM       F1  abst       lat_ms  n err
+   quest_kg orgaccess 0.90 0.900000   0.0    16.971586 50    
+vanilla_rag orgaccess 0.16 0.160000   0.0  2402.744962 50    
+   graphrag orgaccess 0.64 0.640000   0.0  2523.727340 50    
+       tog1 orgaccess 0.50 0.500000   0.0 14090.536308 50    
+       tog2 orgaccess 0.56 0.560000   0.0 14779.149288 50    
+        cok orgaccess 0.56 0.560000   0.0 15200.907032 50    
+   quest_kg   icews18 0.00 0.000000   0.0    23.697492 50    
+vanilla_rag   icews18 0.02 0.020000   0.0  2331.784556 50    
+   graphrag   icews18 0.00 0.010000   0.0  2439.172692 50    
+       tog1   icews18 0.00 0.000000   0.0 12447.884622 50    
+       tog2   icews18 0.00 0.000000   0.0 14741.136136 50    
+        cok   icews18 0.00 0.000000   0.0 15265.406844 50    
+   quest_kg    webqsp 0.00 0.050125   0.0    96.762932 50    
+vanilla_rag    webqsp 0.08 0.195522   0.0  2691.410602 50    
+   graphrag    webqsp 0.06 0.160286   0.0  2196.426444 50    
+       tog1    webqsp 0.00 0.111391   0.0 13305.131638 50    
+       tog2    webqsp 0.00 0.116582   0.0 13176.393714 50    
+        cok    webqsp 0.02 0.180816   0.0 14361.864404 50    
+   quest_kg       cwq 0.00 0.037333   0.0    43.644582 50    
+vanilla_rag       cwq 0.16 0.220861   0.0  2276.150656 50    
+   graphrag       cwq 0.18 0.256389   0.0  2568.619626 50    
+       tog1       cwq 0.14 0.202678   0.0 13796.537478 50    
+       tog2       cwq 0.16 0.231793   0.0 14316.889412 50    
+        cok       cwq 0.12 0.225964   0.0 14933.904466 50    
+[11:28:23] 
+EM pivot:
+dataset       cwq  icews18  orgaccess  webqsp
+method                                       
+cok          0.12     0.00       0.56    0.02
+graphrag     0.18     0.00       0.64    0.06
+quest_kg     0.00     0.00       0.90    0.00
+tog1         0.14     0.00       0.50    0.00
+tog2         0.16     0.00       0.56    0.00
+vanilla_rag  0.16     0.02       0.16    0.08
+[11:28:23] 
+Done. Results in: D:\PhD\CIKM_KG_QUEST\quest-kg-cikm2026\results
+[11:29:56] Importing deps...
+[11:31:42] torch=2.10.0+cu126, cuda=True
+[11:31:42] device: NVIDIA GeForce GTX 1080 Ti (11.0 GB)
+[11:31:42] Loading encoder sentence-transformers/all-MiniLM-L6-v2 ...
+[11:33:35]   encoder ready on cuda
+[11:33:35] 
+=== Dataset: orgaccess ===
+[11:33:35]   {'name': 'orgaccess', 'task': 'access_control', 'n_triples': 1028, 'n_queries': 750, 'metadata_keys': ['context_schedule', 'n_test', 'n_positives', 'n_negatives', 'interleave_balanced']}
+[11:33:35]   building retriever (precompute=True) on 1028 triples, top_k=32 ...
+[11:33:36]   retriever ready in 1.3s; entity_emb=(612, 384), edge_emb=(1028, 384)
+[11:33:36]   SKIP quest_kg__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:33:36]   SKIP vanilla_rag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:33:36]   SKIP graphrag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:33:36]   SKIP tog1__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:33:37]   SKIP tog2__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:33:37]   SKIP cok__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:33:37] 
+=== Dataset: icews18 ===
+[11:33:42]   subsetting KG: 419013 -> 20000
+[11:33:42]   {'name': 'icews18', 'task': 'temporal_link_pred', 'n_triples': 20000, 'n_queries': 49545, 'metadata_keys': ['n_train', 'n_valid', 'n_test']}
+[11:33:42]   building retriever (precompute=True) on 20000 triples, top_k=32 ...
+[11:33:48]   retriever ready in 5.8s; entity_emb=(5161, 384), edge_emb=(20000, 384)
+[11:33:48]   SKIP quest_kg__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:33:48]   SKIP vanilla_rag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:33:48]   SKIP graphrag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:33:48]   SKIP tog1__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:33:48]   SKIP tog2__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:33:48]   SKIP cok__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:33:49] 
+=== Dataset: webqsp ===
+[11:35:49]   subsetting KG: 2277228 -> 20000
+[11:35:50]   {'name': 'webqsp', 'task': 'qa', 'n_triples': 20000, 'n_queries': 1628, 'metadata_keys': ['split', 'hf_source']}
+[11:35:50]   building retriever (precompute=True) on 20000 triples, top_k=128 ...
+[11:35:59]   retriever ready in 9.7s; entity_emb=(8941, 384), edge_emb=(20000, 384)
+[11:35:59]   SKIP quest_kg__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:35:59]   SKIP vanilla_rag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:35:59]   SKIP graphrag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:35:59]   SKIP tog1__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:35:59]   SKIP tog2__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:36:00]   SKIP cok__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:36:00] 
+=== Dataset: cwq ===
+[11:41:06]   subsetting KG: 2294264 -> 20000
+[11:41:06]   {'name': 'cwq', 'task': 'qa', 'n_triples': 20000, 'n_queries': 3531, 'metadata_keys': ['split', 'hf_source']}
+[11:41:06]   building retriever (precompute=True) on 20000 triples, top_k=32 ...
+[11:41:17]   retriever ready in 11.0s; entity_emb=(7277, 384), edge_emb=(20000, 384)
+[11:41:18]   RUN  quest_kg__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[11:41:22]     OK 3s  EM=0.020  F1=0.060  abst=0.00  lat=64ms
+[11:41:22]   SKIP vanilla_rag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:41:22]   SKIP graphrag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:41:22]   SKIP tog1__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:41:22]   SKIP tog2__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:41:22]   SKIP cok__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:41:23] 
+=== Final pivot ===
+[11:41:23] 
+Long-form table:
+     method   dataset   EM       F1  abst       lat_ms  n err
+   quest_kg orgaccess 0.90 0.900000   0.0    16.971586 50    
+vanilla_rag orgaccess 0.16 0.160000   0.0  2402.744962 50    
+   graphrag orgaccess 0.64 0.640000   0.0  2523.727340 50    
+       tog1 orgaccess 0.50 0.500000   0.0 14090.536308 50    
+       tog2 orgaccess 0.56 0.560000   0.0 14779.149288 50    
+        cok orgaccess 0.56 0.560000   0.0 15200.907032 50    
+   quest_kg   icews18 0.00 0.000000   0.0    23.697492 50    
+vanilla_rag   icews18 0.02 0.020000   0.0  2331.784556 50    
+   graphrag   icews18 0.00 0.010000   0.0  2439.172692 50    
+       tog1   icews18 0.00 0.000000   0.0 12447.884622 50    
+       tog2   icews18 0.00 0.000000   0.0 14741.136136 50    
+        cok   icews18 0.00 0.000000   0.0 15265.406844 50    
+   quest_kg    webqsp 0.00 0.050125   0.0    96.762932 50    
+vanilla_rag    webqsp 0.08 0.195522   0.0  2691.410602 50    
+   graphrag    webqsp 0.06 0.160286   0.0  2196.426444 50    
+       tog1    webqsp 0.00 0.111391   0.0 13305.131638 50    
+       tog2    webqsp 0.00 0.116582   0.0 13176.393714 50    
+        cok    webqsp 0.02 0.180816   0.0 14361.864404 50    
+   quest_kg       cwq 0.02 0.060381   0.0    64.078238 50    
+vanilla_rag       cwq 0.16 0.220861   0.0  2276.150656 50    
+   graphrag       cwq 0.18 0.256389   0.0  2568.619626 50    
+       tog1       cwq 0.14 0.202678   0.0 13796.537478 50    
+       tog2       cwq 0.16 0.231793   0.0 14316.889412 50    
+        cok       cwq 0.12 0.225964   0.0 14933.904466 50    
+[11:41:25] 
+EM pivot:
+dataset       cwq  icews18  orgaccess  webqsp
+method                                       
+cok          0.12     0.00       0.56    0.02
+graphrag     0.18     0.00       0.64    0.06
+quest_kg     0.02     0.00       0.90    0.00
+tog1         0.14     0.00       0.50    0.00
+tog2         0.16     0.00       0.56    0.00
+vanilla_rag  0.16     0.02       0.16    0.08
+[11:41:25] 
+Done. Results in: D:\PhD\CIKM_KG_QUEST\quest-kg-cikm2026\results
+[11:42:40] Importing deps...
+[11:44:47] torch=2.10.0+cu126, cuda=True
+[11:44:47] device: NVIDIA GeForce GTX 1080 Ti (11.0 GB)
+[11:44:47] Loading encoder sentence-transformers/all-MiniLM-L6-v2 ...
+[11:46:22]   encoder ready on cuda
+[11:46:22] 
+=== Dataset: orgaccess ===
+[11:46:22]   {'name': 'orgaccess', 'task': 'access_control', 'n_triples': 1028, 'n_queries': 750, 'metadata_keys': ['context_schedule', 'n_test', 'n_positives', 'n_negatives', 'interleave_balanced']}
+[11:46:22]   building retriever (precompute=True) on 1028 triples, top_k=32 ...
+[11:46:23]   retriever ready in 0.9s; entity_emb=(612, 384), edge_emb=(1028, 384)
+[11:46:23]   SKIP quest_kg__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:46:23]   SKIP vanilla_rag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:46:23]   SKIP graphrag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:46:23]   SKIP tog1__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:46:23]   SKIP tog2__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:46:23]   SKIP cok__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[11:46:24] 
+=== Dataset: icews18 ===
+[11:46:29]   subsetting KG: 419013 -> 50000
+[11:46:29]   {'name': 'icews18', 'task': 'temporal_link_pred', 'n_triples': 50000, 'n_queries': 49545, 'metadata_keys': ['n_train', 'n_valid', 'n_test']}
+[11:46:29]   building retriever (precompute=True) on 50000 triples, top_k=32 ...
+[11:46:45]   retriever ready in 15.8s; entity_emb=(8597, 384), edge_emb=(50000, 384)
+[11:46:45]   RUN  quest_kg__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[11:46:46]     OK 1s  EM=0.000  F1=0.000  abst=0.00  lat=28ms
+[11:46:47]   RUN  vanilla_rag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[11:46:47] Loading LLM Qwen/Qwen2.5-1.5B-Instruct on CUDA ...
+[11:46:55]   LLM ready in 8.0s (mem ~2.97 GB)
+[11:49:42]     OK 152s  EM=0.020  F1=0.020  abst=0.00  lat=3047ms
+[11:49:42]   RUN  graphrag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[11:51:53]     OK 130s  EM=0.020  F1=0.020  abst=0.00  lat=2601ms
+[11:51:53]   RUN  tog1__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[12:01:33]     OK 580s  EM=0.000  F1=0.000  abst=0.00  lat=11604ms
+[12:01:34]   RUN  tog2__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[12:12:44]     OK 670s  EM=0.000  F1=0.000  abst=0.00  lat=13397ms
+[12:12:44]   RUN  cok__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[12:24:35]     OK 710s  EM=0.000  F1=0.000  abst=0.00  lat=14206ms
+[12:24:35] 
+=== Dataset: webqsp ===
+[12:25:31] Importing deps...
+[12:26:24]   subsetting KG: 2277228 -> 20000
+[12:26:24]   {'name': 'webqsp', 'task': 'qa', 'n_triples': 20000, 'n_queries': 1628, 'metadata_keys': ['split', 'hf_source']}
+[12:26:24]   building retriever (precompute=True) on 20000 triples, top_k=128 ...
+[12:26:34]   retriever ready in 9.4s; entity_emb=(8941, 384), edge_emb=(20000, 384)
+[12:26:34]   SKIP quest_kg__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[12:26:34]   SKIP vanilla_rag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[12:26:34]   SKIP graphrag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[12:26:34]   SKIP tog1__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[12:26:34]   SKIP tog2__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[12:26:34]   SKIP cok__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[12:26:34] 
+=== Dataset: cwq ===
+[12:28:49] torch=2.10.0+cu126, cuda=True
+[12:28:49] device: NVIDIA GeForce GTX 1080 Ti (11.0 GB)
+[12:28:50] Loading encoder sentence-transformers/all-MiniLM-L6-v2 ...
+[12:30:13]   encoder ready on cuda
+[12:30:13] 
+=== Dataset: orgaccess ===
+[12:30:13]   {'name': 'orgaccess', 'task': 'access_control', 'n_triples': 1028, 'n_queries': 750, 'metadata_keys': ['context_schedule', 'n_test', 'n_positives', 'n_negatives', 'interleave_balanced']}
+[12:30:13]   building retriever (precompute=True) on 1028 triples, top_k=32 ...
+[12:30:14]   retriever ready in 0.9s; entity_emb=(612, 384), edge_emb=(1028, 384)
+[12:30:14]   SKIP quest_kg__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[12:30:14]   SKIP vanilla_rag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[12:30:14]   SKIP graphrag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[12:30:14]   SKIP tog1__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[12:30:14]   SKIP tog2__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[12:30:14]   SKIP cok__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[12:30:14] 
+=== Dataset: icews18 ===
+[12:30:19]   subsetting KG: 419013 -> 20000
+[12:30:19]   {'name': 'icews18', 'task': 'temporal_link_pred', 'n_triples': 20000, 'n_queries': 49545, 'metadata_keys': ['n_train', 'n_valid', 'n_test']}
+[12:30:19]   building retriever (precompute=True) on 20000 triples, top_k=32 ...
+[12:30:24]   retriever ready in 5.3s; entity_emb=(5161, 384), edge_emb=(20000, 384)
+[12:30:24]   RUN  quest_kg__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[12:30:25]     OK 1s  EM=0.000  F1=0.000  abst=0.00  lat=21ms
+[12:30:26]   RUN  vanilla_rag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[12:30:26] Loading LLM Qwen/Qwen2.5-1.5B-Instruct on CUDA ...
+[12:30:35]   LLM ready in 9.5s (mem ~2.97 GB)
+[12:31:12]   subsetting KG: 2294264 -> 20000
+[12:31:13]   {'name': 'cwq', 'task': 'qa', 'n_triples': 20000, 'n_queries': 3531, 'metadata_keys': ['split', 'hf_source']}
+[12:31:13]   building retriever (precompute=True) on 20000 triples, top_k=32 ...
+[12:31:24]   retriever ready in 11.4s; entity_emb=(7277, 384), edge_emb=(20000, 384)
+[12:31:24]   SKIP quest_kg__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[12:31:24]   SKIP vanilla_rag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[12:31:24]   SKIP graphrag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[12:31:24]   SKIP tog1__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[12:31:24]   SKIP tog2__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[12:31:24]   SKIP cok__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[12:31:25] 
+=== Final pivot ===
+[12:31:25] 
+Long-form table:
+     method   dataset   EM       F1  abst       lat_ms  n err
+   quest_kg orgaccess 0.90 0.900000   0.0    16.971586 50    
+vanilla_rag orgaccess 0.16 0.160000   0.0  2402.744962 50    
+   graphrag orgaccess 0.64 0.640000   0.0  2523.727340 50    
+       tog1 orgaccess 0.50 0.500000   0.0 14090.536308 50    
+       tog2 orgaccess 0.56 0.560000   0.0 14779.149288 50    
+        cok orgaccess 0.56 0.560000   0.0 15200.907032 50    
+   quest_kg   icews18 0.00 0.000000   0.0    21.274946 50    
+   quest_kg    webqsp 0.00 0.050125   0.0    96.762932 50    
+vanilla_rag    webqsp 0.08 0.195522   0.0  2691.410602 50    
+   graphrag    webqsp 0.06 0.160286   0.0  2196.426444 50    
+       tog1    webqsp 0.00 0.111391   0.0 13305.131638 50    
+       tog2    webqsp 0.00 0.116582   0.0 13176.393714 50    
+        cok    webqsp 0.02 0.180816   0.0 14361.864404 50    
+   quest_kg       cwq 0.02 0.060381   0.0    64.078238 50    
+vanilla_rag       cwq 0.16 0.220861   0.0  2276.150656 50    
+   graphrag       cwq 0.18 0.256389   0.0  2568.619626 50    
+       tog1       cwq 0.14 0.202678   0.0 13796.537478 50    
+       tog2       cwq 0.16 0.231793   0.0 14316.889412 50    
+        cok       cwq 0.12 0.225964   0.0 14933.904466 50    
+[12:31:25] 
+EM pivot:
+dataset       cwq  icews18  orgaccess  webqsp
+method                                       
+cok          0.12      NaN       0.56    0.02
+graphrag     0.18      NaN       0.64    0.06
+quest_kg     0.02      0.0       0.90    0.00
+tog1         0.14      NaN       0.50    0.00
+tog2         0.16      NaN       0.56    0.00
+vanilla_rag  0.16      NaN       0.16    0.08
+[12:31:25] 
+Done. Results in: D:\PhD\CIKM_KG_QUEST\quest-kg-cikm2026\results
+[12:32:40]     OK 119s  EM=0.020  F1=0.020  abst=0.00  lat=2380ms
+[12:32:40]   RUN  graphrag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[12:34:37]     OK 116s  EM=0.000  F1=0.010  abst=0.00  lat=2329ms
+[12:34:37]   RUN  tog1__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[12:44:28]     OK 590s  EM=0.000  F1=0.000  abst=0.00  lat=11809ms
+[12:44:28]   RUN  tog2__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[12:56:04]     OK 696s  EM=0.000  F1=0.000  abst=0.00  lat=13917ms
+[12:56:04]   RUN  cok__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[13:07:47]     OK 703s  EM=0.000  F1=0.000  abst=0.00  lat=14058ms
+[13:07:48] 
+=== Dataset: webqsp ===
+[13:09:26]   subsetting KG: 2277228 -> 20000
+[13:09:26]   {'name': 'webqsp', 'task': 'qa', 'n_triples': 20000, 'n_queries': 1628, 'metadata_keys': ['split', 'hf_source']}
+[13:09:26]   building retriever (precompute=True) on 20000 triples, top_k=128 ...
+[13:09:35]   retriever ready in 9.0s; entity_emb=(8941, 384), edge_emb=(20000, 384)
+[13:09:35]   SKIP quest_kg__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[13:09:35]   SKIP vanilla_rag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[13:09:36]   SKIP graphrag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[13:09:36]   SKIP tog1__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[13:09:36]   SKIP tog2__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[13:09:36]   SKIP cok__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[13:09:36] 
+=== Dataset: cwq ===
+[13:14:17]   subsetting KG: 2294264 -> 20000
+[13:14:18]   {'name': 'cwq', 'task': 'qa', 'n_triples': 20000, 'n_queries': 3531, 'metadata_keys': ['split', 'hf_source']}
+[13:14:18]   building retriever (precompute=True) on 20000 triples, top_k=32 ...
+[13:14:26]   retriever ready in 8.2s; entity_emb=(7277, 384), edge_emb=(20000, 384)
+[13:14:26]   SKIP quest_kg__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[13:14:26]   SKIP vanilla_rag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[13:14:26]   SKIP graphrag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[13:14:27]   SKIP tog1__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[13:14:27]   SKIP tog2__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[13:14:27]   SKIP cok__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[13:14:27] 
+=== Final pivot ===
+[13:14:27] 
+Long-form table:
+     method   dataset   EM       F1  abst       lat_ms  n err
+   quest_kg orgaccess 0.90 0.900000   0.0    16.971586 50    
+vanilla_rag orgaccess 0.16 0.160000   0.0  2402.744962 50    
+   graphrag orgaccess 0.64 0.640000   0.0  2523.727340 50    
+       tog1 orgaccess 0.50 0.500000   0.0 14090.536308 50    
+       tog2 orgaccess 0.56 0.560000   0.0 14779.149288 50    
+        cok orgaccess 0.56 0.560000   0.0 15200.907032 50    
+   quest_kg   icews18 0.00 0.000000   0.0    21.274946 50    
+vanilla_rag   icews18 0.02 0.020000   0.0  2380.457426 50    
+   graphrag   icews18 0.00 0.010000   0.0  2328.986158 50    
+       tog1   icews18 0.00 0.000000   0.0 11809.299924 50    
+       tog2   icews18 0.00 0.000000   0.0 13917.437604 50    
+        cok   icews18 0.00 0.000000   0.0 14057.638116 50    
+   quest_kg    webqsp 0.00 0.050125   0.0    96.762932 50    
+vanilla_rag    webqsp 0.08 0.195522   0.0  2691.410602 50    
+   graphrag    webqsp 0.06 0.160286   0.0  2196.426444 50    
+       tog1    webqsp 0.00 0.111391   0.0 13305.131638 50    
+       tog2    webqsp 0.00 0.116582   0.0 13176.393714 50    
+        cok    webqsp 0.02 0.180816   0.0 14361.864404 50    
+   quest_kg       cwq 0.02 0.060381   0.0    64.078238 50    
+vanilla_rag       cwq 0.16 0.220861   0.0  2276.150656 50    
+   graphrag       cwq 0.18 0.256389   0.0  2568.619626 50    
+       tog1       cwq 0.14 0.202678   0.0 13796.537478 50    
+       tog2       cwq 0.16 0.231793   0.0 14316.889412 50    
+        cok       cwq 0.12 0.225964   0.0 14933.904466 50    
+[13:14:27] 
+EM pivot:
+dataset       cwq  icews18  orgaccess  webqsp
+method                                       
+cok          0.12     0.00       0.56    0.02
+graphrag     0.18     0.00       0.64    0.06
+quest_kg     0.02     0.00       0.90    0.00
+tog1         0.14     0.00       0.50    0.00
+tog2         0.16     0.00       0.56    0.00
+vanilla_rag  0.16     0.02       0.16    0.08
+[13:14:27] 
+Done. Results in: D:\PhD\CIKM_KG_QUEST\quest-kg-cikm2026\results
+[14:17:43] Importing deps...
+[14:18:53] torch=2.10.0+cu126, cuda=True
+[14:18:53] device: NVIDIA GeForce GTX 1080 Ti (11.0 GB)
+[14:18:53] Loading encoder sentence-transformers/all-MiniLM-L6-v2 ...
+[14:20:04]   encoder ready on cuda
+[14:20:04] 
+=== Dataset: orgaccess ===
+[14:20:04]   {'name': 'orgaccess', 'task': 'access_control', 'n_triples': 1028, 'n_queries': 750, 'metadata_keys': ['context_schedule', 'n_test', 'n_positives', 'n_negatives', 'interleave_balanced']}
+[14:20:04]   building retriever (precompute=True) on 1028 triples, top_k=32 ...
+[14:20:05]   retriever ready in 0.8s; entity_emb=(612, 384), edge_emb=(1028, 384)
+[14:20:05]   RUN  quest_kg__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[14:20:06]     OK 1s  EM=0.940  F1=0.940  abst=0.00  lat=17ms
+[14:20:06]   SKIP vanilla_rag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:20:06]   SKIP graphrag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:20:06]   SKIP tog1__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:20:06]   SKIP tog2__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:20:06]   SKIP cok__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:20:06] 
+=== Dataset: icews18 ===
+[14:20:11]   subsetting KG: 419013 -> 20000
+[14:20:11]   {'name': 'icews18', 'task': 'temporal_link_pred', 'n_triples': 20000, 'n_queries': 49545, 'metadata_keys': ['n_train', 'n_valid', 'n_test']}
+[14:20:11]   building retriever (precompute=True) on 20000 triples, top_k=32 ...
+[14:20:17]   retriever ready in 5.4s; entity_emb=(5161, 384), edge_emb=(20000, 384)
+[14:20:17]   RUN  quest_kg__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[14:20:18]     OK 1s  EM=0.000  F1=0.000  abst=0.00  lat=29ms
+[14:20:19]   SKIP vanilla_rag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:20:19]   SKIP graphrag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:20:19]   SKIP tog1__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:20:19]   SKIP tog2__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:20:19]   SKIP cok__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:20:19] 
+=== Dataset: webqsp ===
+[14:22:00]   subsetting KG: 2277228 -> 20000
+[14:22:01]   {'name': 'webqsp', 'task': 'qa', 'n_triples': 20000, 'n_queries': 1628, 'metadata_keys': ['split', 'hf_source']}
+[14:22:01]   building retriever (precompute=True) on 20000 triples, top_k=128 ...
+[14:22:10]   retriever ready in 9.0s; entity_emb=(8941, 384), edge_emb=(20000, 384)
+[14:22:10]   RUN  quest_kg__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[14:22:13]     OK 3s  EM=0.040  F1=0.115  abst=0.00  lat=65ms
+[14:22:13]   SKIP vanilla_rag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:22:14]   SKIP graphrag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:22:14]   SKIP tog1__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:22:14]   SKIP tog2__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:22:14]   SKIP cok__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:22:14] 
+=== Dataset: cwq ===
+[14:26:25]   subsetting KG: 2294264 -> 20000
+[14:26:25]   {'name': 'cwq', 'task': 'qa', 'n_triples': 20000, 'n_queries': 3531, 'metadata_keys': ['split', 'hf_source']}
+[14:26:26]   building retriever (precompute=True) on 20000 triples, top_k=64 ...
+[14:26:33]   retriever ready in 7.6s; entity_emb=(7277, 384), edge_emb=(20000, 384)
+[14:26:33]   RUN  quest_kg__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[14:26:36]     OK 2s  EM=0.040  F1=0.052  abst=0.00  lat=49ms
+[14:26:36]   SKIP vanilla_rag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:26:36]   SKIP graphrag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:26:36]   SKIP tog1__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:26:36]   SKIP tog2__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:26:36]   SKIP cok__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:26:36] 
+=== Final pivot ===
+[14:26:37] 
+Long-form table:
+     method   dataset   EM       F1  abst       lat_ms  n err
+   quest_kg orgaccess 0.94 0.940000   0.0    17.039418 50    
+vanilla_rag orgaccess 0.16 0.160000   0.0  2402.744962 50    
+   graphrag orgaccess 0.64 0.640000   0.0  2523.727340 50    
+       tog1 orgaccess 0.50 0.500000   0.0 14090.536308 50    
+       tog2 orgaccess 0.56 0.560000   0.0 14779.149288 50    
+        cok orgaccess 0.56 0.560000   0.0 15200.907032 50    
+   quest_kg   icews18 0.00 0.000000   0.0    28.933642 50    
+vanilla_rag   icews18 0.02 0.020000   0.0  2380.457426 50    
+   graphrag   icews18 0.00 0.010000   0.0  2328.986158 50    
+       tog1   icews18 0.00 0.000000   0.0 11809.299924 50    
+       tog2   icews18 0.00 0.000000   0.0 13917.437604 50    
+        cok   icews18 0.00 0.000000   0.0 14057.638116 50    
+   quest_kg    webqsp 0.04 0.114602   0.0    64.988012 50    
+vanilla_rag    webqsp 0.08 0.195522   0.0  2691.410602 50    
+   graphrag    webqsp 0.06 0.160286   0.0  2196.426444 50    
+       tog1    webqsp 0.00 0.111391   0.0 13305.131638 50    
+       tog2    webqsp 0.00 0.116582   0.0 13176.393714 50    
+        cok    webqsp 0.02 0.180816   0.0 14361.864404 50    
+   quest_kg       cwq 0.04 0.051746   0.0    49.078424 50    
+vanilla_rag       cwq 0.16 0.220861   0.0  2276.150656 50    
+   graphrag       cwq 0.18 0.256389   0.0  2568.619626 50    
+       tog1       cwq 0.14 0.202678   0.0 13796.537478 50    
+       tog2       cwq 0.16 0.231793   0.0 14316.889412 50    
+        cok       cwq 0.12 0.225964   0.0 14933.904466 50    
+[14:26:37] 
+EM pivot:
+dataset       cwq  icews18  orgaccess  webqsp
+method                                       
+cok          0.12     0.00       0.56    0.02
+graphrag     0.18     0.00       0.64    0.06
+quest_kg     0.04     0.00       0.94    0.04
+tog1         0.14     0.00       0.50    0.00
+tog2         0.16     0.00       0.56    0.00
+vanilla_rag  0.16     0.02       0.16    0.08
+[14:26:37] 
+Done. Results in: D:\PhD\CIKM_KG_QUEST\quest-kg-cikm2026\results
+[14:27:00] Importing deps...
+[14:27:16] torch=2.10.0+cu126, cuda=True
+[14:27:16] device: NVIDIA GeForce GTX 1080 Ti (11.0 GB)
+[14:27:16] Loading encoder sentence-transformers/all-MiniLM-L6-v2 ...
+[14:28:21]   encoder ready on cuda
+[14:28:21] 
+=== Dataset: orgaccess ===
+[14:28:22]   {'name': 'orgaccess', 'task': 'access_control', 'n_triples': 1028, 'n_queries': 750, 'metadata_keys': ['context_schedule', 'n_test', 'n_positives', 'n_negatives', 'interleave_balanced']}
+[14:28:22]   building retriever (precompute=True) on 1028 triples, top_k=32 ...
+[14:28:22]   retriever ready in 0.9s; entity_emb=(612, 384), edge_emb=(1028, 384)
+[14:28:22]   SKIP quest_kg__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:28:23]   SKIP vanilla_rag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:28:23]   SKIP graphrag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:28:23]   SKIP tog1__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:28:23]   SKIP tog2__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:28:23]   SKIP cok__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:28:23] 
+=== Dataset: icews18 ===
+[14:28:28]   subsetting KG: 419013 -> 20000
+[14:28:28]   {'name': 'icews18', 'task': 'temporal_link_pred', 'n_triples': 20000, 'n_queries': 49545, 'metadata_keys': ['n_train', 'n_valid', 'n_test']}
+[14:28:28]   building retriever (precompute=True) on 20000 triples, top_k=32 ...
+[14:28:33]   retriever ready in 5.1s; entity_emb=(5161, 384), edge_emb=(20000, 384)
+[14:28:33]   RUN  quest_kg__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[14:28:35]     OK 1s  EM=0.000  F1=0.000  abst=0.00  lat=29ms
+[14:28:35]   SKIP vanilla_rag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:28:35]   SKIP graphrag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:28:35]   SKIP tog1__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:28:35]   SKIP tog2__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:28:35]   SKIP cok__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:28:35] 
+=== Dataset: webqsp ===
+[14:30:13]   subsetting KG: 2277228 -> 20000
+[14:30:14]   {'name': 'webqsp', 'task': 'qa', 'n_triples': 20000, 'n_queries': 1628, 'metadata_keys': ['split', 'hf_source']}
+[14:30:14]   building retriever (precompute=True) on 20000 triples, top_k=128 ...
+[14:30:23]   retriever ready in 8.8s; entity_emb=(8941, 384), edge_emb=(20000, 384)
+[14:30:23]   SKIP quest_kg__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:30:23]   SKIP vanilla_rag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:30:23]   SKIP graphrag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:30:23]   SKIP tog1__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:30:23]   SKIP tog2__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:30:23]   SKIP cok__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:30:23] 
+=== Dataset: cwq ===
+[14:35:18]   subsetting KG: 2294264 -> 20000
+[14:35:19]   {'name': 'cwq', 'task': 'qa', 'n_triples': 20000, 'n_queries': 3531, 'metadata_keys': ['split', 'hf_source']}
+[14:35:19]   building retriever (precompute=True) on 20000 triples, top_k=64 ...
+[14:35:27]   retriever ready in 7.8s; entity_emb=(7277, 384), edge_emb=(20000, 384)
+[14:35:27]   SKIP quest_kg__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:35:27]   SKIP vanilla_rag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:35:27]   SKIP graphrag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:35:27]   SKIP tog1__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:35:27]   SKIP tog2__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:35:27]   SKIP cok__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:35:27] 
+=== Final pivot ===
+[14:35:27] 
+Long-form table:
+     method   dataset   EM       F1  abst       lat_ms  n err
+   quest_kg orgaccess 0.94 0.940000   0.0    17.039418 50    
+vanilla_rag orgaccess 0.16 0.160000   0.0  2402.744962 50    
+   graphrag orgaccess 0.64 0.640000   0.0  2523.727340 50    
+       tog1 orgaccess 0.50 0.500000   0.0 14090.536308 50    
+       tog2 orgaccess 0.56 0.560000   0.0 14779.149288 50    
+        cok orgaccess 0.56 0.560000   0.0 15200.907032 50    
+   quest_kg   icews18 0.00 0.000000   0.0    28.885096 50    
+vanilla_rag   icews18 0.02 0.020000   0.0  2380.457426 50    
+   graphrag   icews18 0.00 0.010000   0.0  2328.986158 50    
+       tog1   icews18 0.00 0.000000   0.0 11809.299924 50    
+       tog2   icews18 0.00 0.000000   0.0 13917.437604 50    
+        cok   icews18 0.00 0.000000   0.0 14057.638116 50    
+   quest_kg    webqsp 0.04 0.114602   0.0    64.988012 50    
+vanilla_rag    webqsp 0.08 0.195522   0.0  2691.410602 50    
+   graphrag    webqsp 0.06 0.160286   0.0  2196.426444 50    
+       tog1    webqsp 0.00 0.111391   0.0 13305.131638 50    
+       tog2    webqsp 0.00 0.116582   0.0 13176.393714 50    
+        cok    webqsp 0.02 0.180816   0.0 14361.864404 50    
+   quest_kg       cwq 0.04 0.051746   0.0    49.078424 50    
+vanilla_rag       cwq 0.16 0.220861   0.0  2276.150656 50    
+   graphrag       cwq 0.18 0.256389   0.0  2568.619626 50    
+       tog1       cwq 0.14 0.202678   0.0 13796.537478 50    
+       tog2       cwq 0.16 0.231793   0.0 14316.889412 50    
+        cok       cwq 0.12 0.225964   0.0 14933.904466 50    
+[14:35:28] 
+EM pivot:
+dataset       cwq  icews18  orgaccess  webqsp
+method                                       
+cok          0.12     0.00       0.56    0.02
+graphrag     0.18     0.00       0.64    0.06
+quest_kg     0.04     0.00       0.94    0.04
+tog1         0.14     0.00       0.50    0.00
+tog2         0.16     0.00       0.56    0.00
+vanilla_rag  0.16     0.02       0.16    0.08
+[14:35:28] 
+Done. Results in: D:\PhD\CIKM_KG_QUEST\quest-kg-cikm2026\results
+[14:37:19] Importing deps...
+[14:37:24] torch=2.10.0+cu126, cuda=True
+[14:37:24] device: NVIDIA GeForce GTX 1080 Ti (11.0 GB)
+[14:37:24] Loading encoder sentence-transformers/all-MiniLM-L6-v2 ...
+[14:38:47]   encoder ready on cuda
+[14:38:47] 
+=== Dataset: orgaccess ===
+[14:38:47]   {'name': 'orgaccess', 'task': 'access_control', 'n_triples': 1028, 'n_queries': 750, 'metadata_keys': ['context_schedule', 'n_test', 'n_positives', 'n_negatives', 'interleave_balanced']}
+[14:38:47]   building retriever (precompute=True) on 1028 triples, top_k=32, bidirectional=True ...
+[14:38:48]   retriever ready in 0.8s; entity_emb=(612, 384), edge_emb=(1028, 384)
+[14:38:48]   SKIP quest_kg__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:38:48]   SKIP vanilla_rag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:38:48]   SKIP graphrag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:38:48]   SKIP tog1__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:38:48]   SKIP tog2__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:38:48]   SKIP cok__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:38:49] 
+=== Dataset: icews18 ===
+[14:38:54]   subsetting KG: 419013 -> 20000
+[14:38:54]   {'name': 'icews18', 'task': 'temporal_link_pred', 'n_triples': 20000, 'n_queries': 49545, 'metadata_keys': ['n_train', 'n_valid', 'n_test']}
+[14:38:54]   building retriever (precompute=True) on 20000 triples, top_k=32, bidirectional=False ...
+[14:38:59]   retriever ready in 5.0s; entity_emb=(5161, 384), edge_emb=(20000, 384)
+[14:38:59]   RUN  quest_kg__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[14:39:00]     OK 1s  EM=0.000  F1=0.000  abst=0.00  lat=22ms
+[14:39:00]   SKIP vanilla_rag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:39:00]   SKIP graphrag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:39:01]   SKIP tog1__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:39:01]   SKIP tog2__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:39:01]   SKIP cok__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:39:01] 
+=== Dataset: webqsp ===
+[14:40:41]   subsetting KG: 2277228 -> 20000
+[14:40:42]   {'name': 'webqsp', 'task': 'qa', 'n_triples': 20000, 'n_queries': 1628, 'metadata_keys': ['split', 'hf_source']}
+[14:40:42]   building retriever (precompute=True) on 20000 triples, top_k=128, bidirectional=True ...
+[14:40:50]   retriever ready in 8.6s; entity_emb=(8941, 384), edge_emb=(20000, 384)
+[14:40:50]   SKIP quest_kg__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:40:50]   SKIP vanilla_rag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:40:50]   SKIP graphrag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:40:51]   SKIP tog1__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:40:51]   SKIP tog2__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:40:51]   SKIP cok__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:40:51] 
+=== Dataset: cwq ===
+[14:45:42]   subsetting KG: 2294264 -> 20000
+[14:45:43]   {'name': 'cwq', 'task': 'qa', 'n_triples': 20000, 'n_queries': 3531, 'metadata_keys': ['split', 'hf_source']}
+[14:45:43]   building retriever (precompute=True) on 20000 triples, top_k=64, bidirectional=True ...
+[14:45:51]   retriever ready in 7.9s; entity_emb=(7277, 384), edge_emb=(20000, 384)
+[14:45:51]   SKIP quest_kg__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:45:51]   SKIP vanilla_rag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:45:51]   SKIP graphrag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:45:51]   SKIP tog1__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:45:51]   SKIP tog2__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:45:51]   SKIP cok__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[14:45:51] 
+=== Final pivot ===
+[14:45:51] 
+Long-form table:
+     method   dataset   EM       F1  abst       lat_ms  n err
+   quest_kg orgaccess 0.94 0.940000   0.0    17.039418 50    
+vanilla_rag orgaccess 0.16 0.160000   0.0  2402.744962 50    
+   graphrag orgaccess 0.64 0.640000   0.0  2523.727340 50    
+       tog1 orgaccess 0.50 0.500000   0.0 14090.536308 50    
+       tog2 orgaccess 0.56 0.560000   0.0 14779.149288 50    
+        cok orgaccess 0.56 0.560000   0.0 15200.907032 50    
+   quest_kg   icews18 0.00 0.000000   0.0    22.485602 50    
+vanilla_rag   icews18 0.02 0.020000   0.0  2380.457426 50    
+   graphrag   icews18 0.00 0.010000   0.0  2328.986158 50    
+       tog1   icews18 0.00 0.000000   0.0 11809.299924 50    
+       tog2   icews18 0.00 0.000000   0.0 13917.437604 50    
+        cok   icews18 0.00 0.000000   0.0 14057.638116 50    
+   quest_kg    webqsp 0.04 0.114602   0.0    64.988012 50    
+vanilla_rag    webqsp 0.08 0.195522   0.0  2691.410602 50    
+   graphrag    webqsp 0.06 0.160286   0.0  2196.426444 50    
+       tog1    webqsp 0.00 0.111391   0.0 13305.131638 50    
+       tog2    webqsp 0.00 0.116582   0.0 13176.393714 50    
+        cok    webqsp 0.02 0.180816   0.0 14361.864404 50    
+   quest_kg       cwq 0.04 0.051746   0.0    49.078424 50    
+vanilla_rag       cwq 0.16 0.220861   0.0  2276.150656 50    
+   graphrag       cwq 0.18 0.256389   0.0  2568.619626 50    
+       tog1       cwq 0.14 0.202678   0.0 13796.537478 50    
+       tog2       cwq 0.16 0.231793   0.0 14316.889412 50    
+        cok       cwq 0.12 0.225964   0.0 14933.904466 50    
+[14:45:52] 
+EM pivot:
+dataset       cwq  icews18  orgaccess  webqsp
+method                                       
+cok          0.12     0.00       0.56    0.02
+graphrag     0.18     0.00       0.64    0.06
+quest_kg     0.04     0.00       0.94    0.04
+tog1         0.14     0.00       0.50    0.00
+tog2         0.16     0.00       0.56    0.00
+vanilla_rag  0.16     0.02       0.16    0.08
+[14:45:52] 
+Done. Results in: D:\PhD\CIKM_KG_QUEST\quest-kg-cikm2026\results
+[15:16:58] Importing deps...
+[15:17:13] torch=2.10.0+cu126, cuda=True
+[15:17:13] device: NVIDIA GeForce GTX 1080 Ti (11.0 GB)
+[15:17:14] Loading encoder sentence-transformers/all-MiniLM-L6-v2 ...
+[15:18:25]   encoder ready on cuda
+[15:18:25] 
+=== Dataset: orgaccess ===
+[15:18:25]   {'name': 'orgaccess', 'task': 'access_control', 'n_triples': 1028, 'n_queries': 750, 'metadata_keys': ['context_schedule', 'n_test', 'n_positives', 'n_negatives', 'interleave_balanced']}
+[15:18:25]   building retriever (precompute=True) on 1028 triples, top_k=32, bidirectional=True ...
+[15:18:26]   retriever ready in 0.8s; entity_emb=(612, 384), edge_emb=(1028, 384)
+[15:18:26]   RUN  quest_kg__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[15:18:27]     OK 1s  EM=0.940  F1=0.940  abst=0.00  lat=18ms
+[15:18:28]   SKIP vanilla_rag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:18:28]   SKIP graphrag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:18:28]   SKIP tog1__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:18:28]   SKIP tog2__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:18:28]   SKIP cok__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:18:28] 
+=== Dataset: icews18 ===
+[15:18:33]   subsetting KG: 419013 -> 20000
+[15:18:33]   {'name': 'icews18', 'task': 'temporal_link_pred', 'n_triples': 20000, 'n_queries': 49545, 'metadata_keys': ['n_train', 'n_valid', 'n_test']}
+[15:18:33]   building retriever (precompute=True) on 20000 triples, top_k=32, bidirectional=False ...
+[15:18:38]   retriever ready in 5.0s; entity_emb=(5161, 384), edge_emb=(20000, 384)
+[15:18:38]   RUN  quest_kg__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[15:18:40]     OK 1s  EM=0.000  F1=0.000  abst=0.00  lat=21ms
+[15:18:40]   SKIP vanilla_rag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:18:40]   SKIP graphrag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:18:40]   SKIP tog1__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:18:40]   SKIP tog2__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:18:40]   SKIP cok__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:18:40] 
+=== Dataset: webqsp ===
+[15:20:19]   subsetting KG: 2277228 -> 20000
+[15:20:19]   {'name': 'webqsp', 'task': 'qa', 'n_triples': 20000, 'n_queries': 1628, 'metadata_keys': ['split', 'hf_source']}
+[15:20:19]   building retriever (precompute=True) on 20000 triples, top_k=128, bidirectional=True ...
+[15:20:28]   retriever ready in 8.5s; entity_emb=(8941, 384), edge_emb=(20000, 384)
+[15:20:28]   RUN  quest_kg__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[15:20:31]     OK 3s  EM=0.040  F1=0.104  abst=0.00  lat=67ms
+[15:20:31]   SKIP vanilla_rag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:20:31]   SKIP graphrag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:20:32]   SKIP tog1__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:20:32]   SKIP tog2__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:20:32]   SKIP cok__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:20:32] 
+=== Dataset: cwq ===
+[15:25:32]   subsetting KG: 2294264 -> 20000
+[15:25:33]   {'name': 'cwq', 'task': 'qa', 'n_triples': 20000, 'n_queries': 3531, 'metadata_keys': ['split', 'hf_source']}
+[15:25:34]   building retriever (precompute=True) on 20000 triples, top_k=64, bidirectional=True ...
+[15:25:42]   retriever ready in 7.9s; entity_emb=(7277, 384), edge_emb=(20000, 384)
+[15:25:42]   RUN  quest_kg__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[15:25:44]     OK 3s  EM=0.040  F1=0.070  abst=0.00  lat=50ms
+[15:25:45]   SKIP vanilla_rag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:25:45]   SKIP graphrag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:25:45]   SKIP tog1__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:25:45]   SKIP tog2__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:25:45]   SKIP cok__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[15:25:45] 
+=== Final pivot ===
+[15:25:45] 
+Long-form table:
+     method   dataset   EM       F1  abst       lat_ms  n err
+   quest_kg orgaccess 0.94 0.940000   0.0    18.236578 50    
+vanilla_rag orgaccess 0.16 0.160000   0.0  2402.744962 50    
+   graphrag orgaccess 0.64 0.640000   0.0  2523.727340 50    
+       tog1 orgaccess 0.50 0.500000   0.0 14090.536308 50    
+       tog2 orgaccess 0.56 0.560000   0.0 14779.149288 50    
+        cok orgaccess 0.56 0.560000   0.0 15200.907032 50    
+   quest_kg   icews18 0.00 0.000000   0.0    21.485068 50    
+vanilla_rag   icews18 0.02 0.020000   0.0  2380.457426 50    
+   graphrag   icews18 0.00 0.010000   0.0  2328.986158 50    
+       tog1   icews18 0.00 0.000000   0.0 11809.299924 50    
+       tog2   icews18 0.00 0.000000   0.0 13917.437604 50    
+        cok   icews18 0.00 0.000000   0.0 14057.638116 50    
+   quest_kg    webqsp 0.04 0.104459   0.0    67.468734 50    
+vanilla_rag    webqsp 0.08 0.195522   0.0  2691.410602 50    
+   graphrag    webqsp 0.06 0.160286   0.0  2196.426444 50    
+       tog1    webqsp 0.00 0.111391   0.0 13305.131638 50    
+       tog2    webqsp 0.00 0.116582   0.0 13176.393714 50    
+        cok    webqsp 0.02 0.180816   0.0 14361.864404 50    
+   quest_kg       cwq 0.04 0.069603   0.0    50.123140 50    
+vanilla_rag       cwq 0.16 0.220861   0.0  2276.150656 50    
+   graphrag       cwq 0.18 0.256389   0.0  2568.619626 50    
+       tog1       cwq 0.14 0.202678   0.0 13796.537478 50    
+       tog2       cwq 0.16 0.231793   0.0 14316.889412 50    
+        cok       cwq 0.12 0.225964   0.0 14933.904466 50    
+[15:25:46] 
+EM pivot:
+dataset       cwq  icews18  orgaccess  webqsp
+method                                       
+cok          0.12     0.00       0.56    0.02
+graphrag     0.18     0.00       0.64    0.06
+quest_kg     0.04     0.00       0.94    0.04
+tog1         0.14     0.00       0.50    0.00
+tog2         0.16     0.00       0.56    0.00
+vanilla_rag  0.16     0.02       0.16    0.08
+[15:25:46] 
+Done. Results in: D:\PhD\CIKM_KG_QUEST\quest-kg-cikm2026\results
+[16:47:10] Importing deps...
+[16:47:25] torch=2.10.0+cu126, cuda=True
+[16:47:25] device: NVIDIA GeForce GTX 1080 Ti (11.0 GB)
+[16:47:25] Loading encoder sentence-transformers/all-MiniLM-L6-v2 ...
+[16:48:35]   encoder ready on cuda
+[16:48:35] 
+=== Dataset: orgaccess ===
+[16:48:35]   {'name': 'orgaccess', 'task': 'access_control', 'n_triples': 1028, 'n_queries': 750, 'metadata_keys': ['context_schedule', 'n_test', 'n_positives', 'n_negatives', 'interleave_balanced']}
+[16:48:35]   building retriever (precompute=True) on 1028 triples, top_k=32, bidirectional=True ...
+[16:48:36]   retriever ready in 0.9s; entity_emb=(612, 384), edge_emb=(1028, 384)
+[16:48:36]   RUN  quest_kg__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[16:48:37]     OK 1s  EM=0.940  F1=0.940  abst=0.00  lat=19ms
+[16:48:37]   SKIP vanilla_rag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:48:38]   SKIP graphrag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:48:38]   SKIP tog1__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:48:38]   SKIP tog2__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:48:38]   SKIP cok__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:48:38] 
+=== Dataset: icews18 ===
+[16:48:43]   subsetting KG: 419013 -> 20000
+[16:48:43]   {'name': 'icews18', 'task': 'temporal_link_pred', 'n_triples': 20000, 'n_queries': 49545, 'metadata_keys': ['n_train', 'n_valid', 'n_test']}
+[16:48:43]   building retriever (precompute=True) on 20000 triples, top_k=32, bidirectional=False ...
+[16:48:49]   retriever ready in 5.4s; entity_emb=(5161, 384), edge_emb=(20000, 384)
+[16:48:49]   RUN  quest_kg__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[16:48:50]     OK 1s  EM=0.000  F1=0.000  abst=0.00  lat=24ms
+[16:48:50]   SKIP vanilla_rag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:48:50]   SKIP graphrag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:48:50]   SKIP tog1__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:48:50]   SKIP tog2__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:48:51]   SKIP cok__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:48:51] 
+=== Dataset: webqsp ===
+[16:50:28]   subsetting KG: 2277228 -> 20000
+[16:50:28]   {'name': 'webqsp', 'task': 'qa', 'n_triples': 20000, 'n_queries': 1628, 'metadata_keys': ['split', 'hf_source']}
+[16:50:28]   building retriever (precompute=True) on 20000 triples, top_k=128, bidirectional=True ...
+[16:50:37]   retriever ready in 8.5s; entity_emb=(8941, 384), edge_emb=(20000, 384)
+[16:50:37]   RUN  quest_kg__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[16:50:41]     OK 4s  EM=0.040  F1=0.082  abst=0.00  lat=71ms
+[16:50:41]   SKIP vanilla_rag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:50:41]   SKIP graphrag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:50:41]   SKIP tog1__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:50:41]   SKIP tog2__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:50:41]   SKIP cok__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:50:41] 
+=== Dataset: cwq ===
+[16:55:38]   subsetting KG: 2294264 -> 20000
+[16:55:39]   {'name': 'cwq', 'task': 'qa', 'n_triples': 20000, 'n_queries': 3531, 'metadata_keys': ['split', 'hf_source']}
+[16:55:39]   building retriever (precompute=True) on 20000 triples, top_k=64, bidirectional=True ...
+[16:55:47]   retriever ready in 7.7s; entity_emb=(7277, 384), edge_emb=(20000, 384)
+[16:55:47]   RUN  quest_kg__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[16:55:49]     OK 3s  EM=0.060  F1=0.060  abst=0.00  lat=50ms
+[16:55:50]   SKIP vanilla_rag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:55:50]   SKIP graphrag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:55:50]   SKIP tog1__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:55:50]   SKIP tog2__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:55:50]   SKIP cok__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[16:55:50] 
+=== Final pivot ===
+[16:55:50] 
+Long-form table:
+     method   dataset   EM       F1  abst       lat_ms  n err
+   quest_kg orgaccess 0.94 0.940000   0.0    18.697164 50    
+vanilla_rag orgaccess 0.16 0.160000   0.0  2402.744962 50    
+   graphrag orgaccess 0.64 0.640000   0.0  2523.727340 50    
+       tog1 orgaccess 0.50 0.500000   0.0 14090.536308 50    
+       tog2 orgaccess 0.56 0.560000   0.0 14779.149288 50    
+        cok orgaccess 0.56 0.560000   0.0 15200.907032 50    
+   quest_kg   icews18 0.00 0.000000   0.0    23.664878 50    
+vanilla_rag   icews18 0.02 0.020000   0.0  2380.457426 50    
+   graphrag   icews18 0.00 0.010000   0.0  2328.986158 50    
+       tog1   icews18 0.00 0.000000   0.0 11809.299924 50    
+       tog2   icews18 0.00 0.000000   0.0 13917.437604 50    
+        cok   icews18 0.00 0.000000   0.0 14057.638116 50    
+   quest_kg    webqsp 0.04 0.081852   0.0    70.612392 50    
+vanilla_rag    webqsp 0.08 0.195522   0.0  2691.410602 50    
+   graphrag    webqsp 0.06 0.160286   0.0  2196.426444 50    
+       tog1    webqsp 0.00 0.111391   0.0 13305.131638 50    
+       tog2    webqsp 0.00 0.116582   0.0 13176.393714 50    
+        cok    webqsp 0.02 0.180816   0.0 14361.864404 50    
+   quest_kg       cwq 0.06 0.060000   0.0    49.969872 50    
+vanilla_rag       cwq 0.16 0.220861   0.0  2276.150656 50    
+   graphrag       cwq 0.18 0.256389   0.0  2568.619626 50    
+       tog1       cwq 0.14 0.202678   0.0 13796.537478 50    
+       tog2       cwq 0.16 0.231793   0.0 14316.889412 50    
+        cok       cwq 0.12 0.225964   0.0 14933.904466 50    
+[16:55:51] 
+EM pivot:
+dataset       cwq  icews18  orgaccess  webqsp
+method                                       
+cok          0.12     0.00       0.56    0.02
+graphrag     0.18     0.00       0.64    0.06
+quest_kg     0.06     0.00       0.94    0.04
+tog1         0.14     0.00       0.50    0.00
+tog2         0.16     0.00       0.56    0.00
+vanilla_rag  0.16     0.02       0.16    0.08
+[16:55:51] 
+Done. Results in: D:\PhD\CIKM_KG_QUEST\quest-kg-cikm2026\results
+[17:37:24] Importing deps...
+[17:38:32] torch=2.10.0+cu126, cuda=True
+[17:38:32] device: NVIDIA GeForce GTX 1080 Ti (11.0 GB)
+[17:38:32] Loading encoder sentence-transformers/all-MiniLM-L6-v2 ...
+[17:39:54]   encoder ready on cuda
+[17:39:54] 
+=== Dataset: orgaccess ===
+[17:39:54]   {'name': 'orgaccess', 'task': 'access_control', 'n_triples': 1028, 'n_queries': 750, 'metadata_keys': ['context_schedule', 'n_test', 'n_positives', 'n_negatives', 'interleave_balanced']}
+[17:39:54]   building retriever (precompute=True) on 1028 triples, top_k=32, bidirectional=True ...
+[17:39:55]   retriever ready in 0.8s; entity_emb=(612, 384), edge_emb=(1028, 384)
+[17:39:55]   SKIP quest_kg__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:39:55]   RUN  quest_kg_llm__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[17:39:56]     OK 1s  EM=0.940  F1=0.940  abst=0.00  lat=18ms
+[17:39:56]   SKIP vanilla_rag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:39:56]   SKIP graphrag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:39:56]   SKIP tog1__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:39:56]   SKIP tog2__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:39:56]   SKIP cok__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:39:57] 
+=== Dataset: icews18 ===
+[17:40:02]   subsetting KG: 419013 -> 20000
+[17:40:02]   {'name': 'icews18', 'task': 'temporal_link_pred', 'n_triples': 20000, 'n_queries': 49545, 'metadata_keys': ['n_train', 'n_valid', 'n_test']}
+[17:40:02]   building retriever (precompute=True) on 20000 triples, top_k=32, bidirectional=False ...
+[17:40:07]   retriever ready in 5.4s; entity_emb=(5161, 384), edge_emb=(20000, 384)
+[17:40:07]   SKIP quest_kg__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:40:07]   RUN  quest_kg_llm__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[17:40:09]     OK 1s  EM=0.000  F1=0.000  abst=0.00  lat=22ms
+[17:40:09]   SKIP vanilla_rag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:40:09]   SKIP graphrag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:40:09]   SKIP tog1__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:40:09]   SKIP tog2__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:40:09]   SKIP cok__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:40:09] 
+=== Dataset: webqsp ===
+[17:41:49]   subsetting KG: 2277228 -> 20000
+[17:41:49]   {'name': 'webqsp', 'task': 'qa', 'n_triples': 20000, 'n_queries': 1628, 'metadata_keys': ['split', 'hf_source']}
+[17:41:49]   building retriever (precompute=True) on 20000 triples, top_k=128, bidirectional=True ...
+[17:41:58]   retriever ready in 9.3s; entity_emb=(8941, 384), edge_emb=(20000, 384)
+[17:41:58]   SKIP quest_kg__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:41:59]   RUN  quest_kg_llm__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[17:41:59] Loading LLM Qwen/Qwen2.5-1.5B-Instruct on CUDA ...
+[17:42:05]   LLM ready in 6.4s (mem ~2.97 GB)
+[17:44:04]     OK 119s  EM=0.020  F1=0.059  abst=0.00  lat=2383ms
+[17:44:04]   SKIP vanilla_rag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:44:05]   SKIP graphrag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:44:05]   SKIP tog1__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:44:05]   SKIP tog2__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:44:05]   SKIP cok__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:44:05] 
+=== Dataset: cwq ===
+[17:48:25]   subsetting KG: 2294264 -> 20000
+[17:48:26]   {'name': 'cwq', 'task': 'qa', 'n_triples': 20000, 'n_queries': 3531, 'metadata_keys': ['split', 'hf_source']}
+[17:48:26]   building retriever (precompute=True) on 20000 triples, top_k=64, bidirectional=True ...
+[17:48:34]   retriever ready in 8.0s; entity_emb=(7277, 384), edge_emb=(20000, 384)
+[17:48:34]   SKIP quest_kg__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:48:34]   RUN  quest_kg_llm__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[17:50:46]     OK 132s  EM=0.080  F1=0.135  abst=0.00  lat=2631ms
+[17:50:46]   SKIP vanilla_rag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:50:46]   SKIP graphrag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:50:46]   SKIP tog1__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:50:46]   SKIP tog2__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:50:46]   SKIP cok__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:50:47] 
+=== Final pivot ===
+[17:50:47] 
+Long-form table:
+      method   dataset   EM       F1  abst       lat_ms  n err
+    quest_kg orgaccess 0.94 0.940000   0.0    18.697164 50    
+quest_kg_llm orgaccess 0.94 0.940000   0.0    17.649196 50    
+ vanilla_rag orgaccess 0.16 0.160000   0.0  2402.744962 50    
+    graphrag orgaccess 0.64 0.640000   0.0  2523.727340 50    
+        tog1 orgaccess 0.50 0.500000   0.0 14090.536308 50    
+        tog2 orgaccess 0.56 0.560000   0.0 14779.149288 50    
+         cok orgaccess 0.56 0.560000   0.0 15200.907032 50    
+    quest_kg   icews18 0.00 0.000000   0.0    23.664878 50    
+quest_kg_llm   icews18 0.00 0.000000   0.0    21.907434 50    
+ vanilla_rag   icews18 0.02 0.020000   0.0  2380.457426 50    
+    graphrag   icews18 0.00 0.010000   0.0  2328.986158 50    
+        tog1   icews18 0.00 0.000000   0.0 11809.299924 50    
+        tog2   icews18 0.00 0.000000   0.0 13917.437604 50    
+         cok   icews18 0.00 0.000000   0.0 14057.638116 50    
+    quest_kg    webqsp 0.04 0.081852   0.0    70.612392 50    
+quest_kg_llm    webqsp 0.02 0.059177   0.0  2383.468298 50    
+ vanilla_rag    webqsp 0.08 0.195522   0.0  2691.410602 50    
+    graphrag    webqsp 0.06 0.160286   0.0  2196.426444 50    
+        tog1    webqsp 0.00 0.111391   0.0 13305.131638 50    
+        tog2    webqsp 0.00 0.116582   0.0 13176.393714 50    
+         cok    webqsp 0.02 0.180816   0.0 14361.864404 50    
+    quest_kg       cwq 0.06 0.060000   0.0    49.969872 50    
+quest_kg_llm       cwq 0.08 0.134705   0.0  2631.242940 50    
+ vanilla_rag       cwq 0.16 0.220861   0.0  2276.150656 50    
+    graphrag       cwq 0.18 0.256389   0.0  2568.619626 50    
+        tog1       cwq 0.14 0.202678   0.0 13796.537478 50    
+        tog2       cwq 0.16 0.231793   0.0 14316.889412 50    
+         cok       cwq 0.12 0.225964   0.0 14933.904466 50    
+[17:50:48] 
+EM pivot:
+dataset        cwq  icews18  orgaccess  webqsp
+method                                        
+cok           0.12     0.00       0.56    0.02
+graphrag      0.18     0.00       0.64    0.06
+quest_kg      0.06     0.00       0.94    0.04
+quest_kg_llm  0.08     0.00       0.94    0.02
+tog1          0.14     0.00       0.50    0.00
+tog2          0.16     0.00       0.56    0.00
+vanilla_rag   0.16     0.02       0.16    0.08
+[17:50:48] 
+Done. Results in: D:\PhD\CIKM_KG_QUEST\quest-kg-cikm2026\results
+[17:51:48] Importing deps...
+[17:51:52] torch=2.10.0+cu126, cuda=True
+[17:51:52] device: NVIDIA GeForce GTX 1080 Ti (11.0 GB)
+[17:51:52] Loading encoder sentence-transformers/all-MiniLM-L6-v2 ...
+[17:53:03]   encoder ready on cuda
+[17:53:03] 
+=== Dataset: orgaccess ===
+[17:53:03]   {'name': 'orgaccess', 'task': 'access_control', 'n_triples': 1028, 'n_queries': 750, 'metadata_keys': ['context_schedule', 'n_test', 'n_positives', 'n_negatives', 'interleave_balanced']}
+[17:53:03]   building retriever (precompute=True) on 1028 triples, top_k=32, bidirectional=True ...
+[17:53:04]   retriever ready in 1.0s; entity_emb=(612, 384), edge_emb=(1028, 384)
+[17:53:04]   SKIP quest_kg__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:53:04]   SKIP quest_kg_llm__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:53:04]   SKIP vanilla_rag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:53:04]   SKIP graphrag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:53:04]   SKIP tog1__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:53:04]   SKIP tog2__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:53:04]   SKIP cok__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:53:05] 
+=== Dataset: icews18 ===
+[17:53:09]   subsetting KG: 419013 -> 20000
+[17:53:09]   {'name': 'icews18', 'task': 'temporal_link_pred', 'n_triples': 20000, 'n_queries': 49545, 'metadata_keys': ['n_train', 'n_valid', 'n_test']}
+[17:53:10]   building retriever (precompute=True) on 20000 triples, top_k=32, bidirectional=False ...
+[17:53:15]   retriever ready in 5.1s; entity_emb=(5161, 384), edge_emb=(20000, 384)
+[17:53:15]   SKIP quest_kg__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:53:15]   SKIP quest_kg_llm__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:53:15]   SKIP vanilla_rag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:53:15]   SKIP graphrag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:53:15]   SKIP tog1__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:53:15]   SKIP tog2__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:53:15]   SKIP cok__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:53:15] 
+=== Dataset: webqsp ===
+[17:54:53]   subsetting KG: 2277228 -> 20000
+[17:54:53]   {'name': 'webqsp', 'task': 'qa', 'n_triples': 20000, 'n_queries': 1628, 'metadata_keys': ['split', 'hf_source']}
+[17:54:53]   building retriever (precompute=True) on 20000 triples, top_k=128, bidirectional=True ...
+[17:55:02]   retriever ready in 8.4s; entity_emb=(8941, 384), edge_emb=(20000, 384)
+[17:55:02]   SKIP quest_kg__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:55:02]   RUN  quest_kg_llm__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[17:55:02] Loading LLM Qwen/Qwen2.5-1.5B-Instruct on CUDA ...
+[17:55:07]   LLM ready in 5.3s (mem ~2.97 GB)
+[17:55:49]     OK 42s  EM=0.060  F1=0.075  abst=0.00  lat=841ms
+[17:55:50]   SKIP vanilla_rag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:55:50]   SKIP graphrag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:55:50]   SKIP tog1__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:55:50]   SKIP tog2__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:55:50]   SKIP cok__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[17:55:50] 
+=== Dataset: cwq ===
+[18:00:21]   subsetting KG: 2294264 -> 20000
+[18:00:21]   {'name': 'cwq', 'task': 'qa', 'n_triples': 20000, 'n_queries': 3531, 'metadata_keys': ['split', 'hf_source']}
+[18:00:22]   building retriever (precompute=True) on 20000 triples, top_k=64, bidirectional=True ...
+[18:00:29]   retriever ready in 7.6s; entity_emb=(7277, 384), edge_emb=(20000, 384)
+[18:00:29]   SKIP quest_kg__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:00:29]   RUN  quest_kg_llm__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[18:01:06]     OK 36s  EM=0.100  F1=0.122  abst=0.00  lat=728ms
+[18:01:06]   SKIP vanilla_rag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:01:06]   SKIP graphrag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:01:06]   SKIP tog1__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:01:06]   SKIP tog2__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:01:06]   SKIP cok__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:01:07] 
+=== Final pivot ===
+[18:01:07] 
+Long-form table:
+      method   dataset   EM       F1  abst       lat_ms  n err
+    quest_kg orgaccess 0.94 0.940000   0.0    18.697164 50    
+quest_kg_llm orgaccess 0.94 0.940000   0.0    17.649196 50    
+ vanilla_rag orgaccess 0.16 0.160000   0.0  2402.744962 50    
+    graphrag orgaccess 0.64 0.640000   0.0  2523.727340 50    
+        tog1 orgaccess 0.50 0.500000   0.0 14090.536308 50    
+        tog2 orgaccess 0.56 0.560000   0.0 14779.149288 50    
+         cok orgaccess 0.56 0.560000   0.0 15200.907032 50    
+    quest_kg   icews18 0.00 0.000000   0.0    23.664878 50    
+quest_kg_llm   icews18 0.00 0.000000   0.0    21.907434 50    
+ vanilla_rag   icews18 0.02 0.020000   0.0  2380.457426 50    
+    graphrag   icews18 0.00 0.010000   0.0  2328.986158 50    
+        tog1   icews18 0.00 0.000000   0.0 11809.299924 50    
+        tog2   icews18 0.00 0.000000   0.0 13917.437604 50    
+         cok   icews18 0.00 0.000000   0.0 14057.638116 50    
+    quest_kg    webqsp 0.04 0.081852   0.0    70.612392 50    
+quest_kg_llm    webqsp 0.06 0.074875   0.0   840.544410 50    
+ vanilla_rag    webqsp 0.08 0.195522   0.0  2691.410602 50    
+    graphrag    webqsp 0.06 0.160286   0.0  2196.426444 50    
+        tog1    webqsp 0.00 0.111391   0.0 13305.131638 50    
+        tog2    webqsp 0.00 0.116582   0.0 13176.393714 50    
+         cok    webqsp 0.02 0.180816   0.0 14361.864404 50    
+    quest_kg       cwq 0.06 0.060000   0.0    49.969872 50    
+quest_kg_llm       cwq 0.10 0.122222   0.0   728.387346 50    
+ vanilla_rag       cwq 0.16 0.220861   0.0  2276.150656 50    
+    graphrag       cwq 0.18 0.256389   0.0  2568.619626 50    
+        tog1       cwq 0.14 0.202678   0.0 13796.537478 50    
+        tog2       cwq 0.16 0.231793   0.0 14316.889412 50    
+         cok       cwq 0.12 0.225964   0.0 14933.904466 50    
+[18:01:07] 
+EM pivot:
+dataset        cwq  icews18  orgaccess  webqsp
+method                                        
+cok           0.12     0.00       0.56    0.02
+graphrag      0.18     0.00       0.64    0.06
+quest_kg      0.06     0.00       0.94    0.04
+quest_kg_llm  0.10     0.00       0.94    0.06
+tog1          0.14     0.00       0.50    0.00
+tog2          0.16     0.00       0.56    0.00
+vanilla_rag   0.16     0.02       0.16    0.08
+[18:01:07] 
+Done. Results in: D:\PhD\CIKM_KG_QUEST\quest-kg-cikm2026\results
+[18:01:40] Importing deps...
+[18:01:57] torch=2.10.0+cu126, cuda=True
+[18:01:57] device: NVIDIA GeForce GTX 1080 Ti (11.0 GB)
+[18:01:57] Loading encoder sentence-transformers/all-MiniLM-L6-v2 ...
+[18:03:13]   encoder ready on cuda
+[18:03:13] 
+=== Dataset: orgaccess ===
+[18:03:13]   {'name': 'orgaccess', 'task': 'access_control', 'n_triples': 1028, 'n_queries': 750, 'metadata_keys': ['context_schedule', 'n_test', 'n_positives', 'n_negatives', 'interleave_balanced']}
+[18:03:13]   building retriever (precompute=True) on 1028 triples, top_k=32, bidirectional=True ...
+[18:03:14]   retriever ready in 0.9s; entity_emb=(612, 384), edge_emb=(1028, 384)
+[18:03:14]   SKIP quest_kg__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:03:14]   SKIP quest_kg_llm__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:03:14]   SKIP vanilla_rag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:03:14]   SKIP graphrag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:03:14]   SKIP tog1__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:03:14]   SKIP tog2__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:03:14]   SKIP cok__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:03:14] 
+=== Dataset: icews18 ===
+[18:03:19]   subsetting KG: 419013 -> 20000
+[18:03:19]   {'name': 'icews18', 'task': 'temporal_link_pred', 'n_triples': 20000, 'n_queries': 49545, 'metadata_keys': ['n_train', 'n_valid', 'n_test']}
+[18:03:19]   building retriever (precompute=True) on 20000 triples, top_k=32, bidirectional=False ...
+[18:03:24]   retriever ready in 5.0s; entity_emb=(5161, 384), edge_emb=(20000, 384)
+[18:03:24]   SKIP quest_kg__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:03:24]   SKIP quest_kg_llm__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:03:24]   SKIP vanilla_rag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:03:24]   SKIP graphrag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:03:24]   SKIP tog1__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:03:25]   SKIP tog2__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:03:25]   SKIP cok__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:03:25] 
+=== Dataset: webqsp ===
+[18:05:04]   subsetting KG: 2277228 -> 20000
+[18:05:05]   {'name': 'webqsp', 'task': 'qa', 'n_triples': 20000, 'n_queries': 1628, 'metadata_keys': ['split', 'hf_source']}
+[18:05:05]   building retriever (precompute=True) on 20000 triples, top_k=128, bidirectional=True ...
+[18:05:13]   retriever ready in 8.2s; entity_emb=(8941, 384), edge_emb=(20000, 384)
+[18:05:13]   SKIP quest_kg__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:05:13]   RUN  quest_kg_llm__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[18:05:13] Loading LLM Qwen/Qwen2.5-1.5B-Instruct on CUDA ...
+[18:05:18]   LLM ready in 4.9s (mem ~2.97 GB)
+[18:06:00]     OK 42s  EM=0.040  F1=0.112  abst=0.00  lat=830ms
+[18:06:00]   SKIP vanilla_rag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:06:00]   SKIP graphrag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:06:00]   SKIP tog1__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:06:00]   SKIP tog2__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:06:00]   SKIP cok__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:06:01] 
+=== Dataset: cwq ===
+[18:10:38]   subsetting KG: 2294264 -> 20000
+[18:10:39]   {'name': 'cwq', 'task': 'qa', 'n_triples': 20000, 'n_queries': 3531, 'metadata_keys': ['split', 'hf_source']}
+[18:10:40]   building retriever (precompute=True) on 20000 triples, top_k=64, bidirectional=True ...
+[18:10:47]   retriever ready in 7.7s; entity_emb=(7277, 384), edge_emb=(20000, 384)
+[18:10:47]   SKIP quest_kg__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:10:47]   RUN  quest_kg_llm__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[18:11:24]     OK 37s  EM=0.100  F1=0.129  abst=0.00  lat=740ms
+[18:11:25]   SKIP vanilla_rag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:11:25]   SKIP graphrag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:11:25]   SKIP tog1__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:11:25]   SKIP tog2__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:11:25]   SKIP cok__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:11:25] 
+=== Final pivot ===
+[18:11:25] 
+Long-form table:
+      method   dataset   EM       F1  abst       lat_ms  n err
+    quest_kg orgaccess 0.94 0.940000   0.0    18.697164 50    
+quest_kg_llm orgaccess 0.94 0.940000   0.0    17.649196 50    
+ vanilla_rag orgaccess 0.16 0.160000   0.0  2402.744962 50    
+    graphrag orgaccess 0.64 0.640000   0.0  2523.727340 50    
+        tog1 orgaccess 0.50 0.500000   0.0 14090.536308 50    
+        tog2 orgaccess 0.56 0.560000   0.0 14779.149288 50    
+         cok orgaccess 0.56 0.560000   0.0 15200.907032 50    
+    quest_kg   icews18 0.00 0.000000   0.0    23.664878 50    
+quest_kg_llm   icews18 0.00 0.000000   0.0    21.907434 50    
+ vanilla_rag   icews18 0.02 0.020000   0.0  2380.457426 50    
+    graphrag   icews18 0.00 0.010000   0.0  2328.986158 50    
+        tog1   icews18 0.00 0.000000   0.0 11809.299924 50    
+        tog2   icews18 0.00 0.000000   0.0 13917.437604 50    
+         cok   icews18 0.00 0.000000   0.0 14057.638116 50    
+    quest_kg    webqsp 0.04 0.081852   0.0    70.612392 50    
+quest_kg_llm    webqsp 0.04 0.112248   0.0   829.882596 50    
+ vanilla_rag    webqsp 0.08 0.195522   0.0  2691.410602 50    
+    graphrag    webqsp 0.06 0.160286   0.0  2196.426444 50    
+        tog1    webqsp 0.00 0.111391   0.0 13305.131638 50    
+        tog2    webqsp 0.00 0.116582   0.0 13176.393714 50    
+         cok    webqsp 0.02 0.180816   0.0 14361.864404 50    
+    quest_kg       cwq 0.06 0.060000   0.0    49.969872 50    
+quest_kg_llm       cwq 0.10 0.129495   0.0   739.515344 50    
+ vanilla_rag       cwq 0.16 0.220861   0.0  2276.150656 50    
+    graphrag       cwq 0.18 0.256389   0.0  2568.619626 50    
+        tog1       cwq 0.14 0.202678   0.0 13796.537478 50    
+        tog2       cwq 0.16 0.231793   0.0 14316.889412 50    
+         cok       cwq 0.12 0.225964   0.0 14933.904466 50    
+[18:11:26] 
+EM pivot:
+dataset        cwq  icews18  orgaccess  webqsp
+method                                        
+cok           0.12     0.00       0.56    0.02
+graphrag      0.18     0.00       0.64    0.06
+quest_kg      0.06     0.00       0.94    0.04
+quest_kg_llm  0.10     0.00       0.94    0.04
+tog1          0.14     0.00       0.50    0.00
+tog2          0.16     0.00       0.56    0.00
+vanilla_rag   0.16     0.02       0.16    0.08
+[18:11:26] 
+Done. Results in: D:\PhD\CIKM_KG_QUEST\quest-kg-cikm2026\results
+[18:11:53] Importing deps...
+[18:13:11] torch=2.10.0+cu126, cuda=True
+[18:13:11] device: NVIDIA GeForce GTX 1080 Ti (11.0 GB)
+[18:13:11] Loading encoder sentence-transformers/all-MiniLM-L6-v2 ...
+[18:14:22]   encoder ready on cuda
+[18:14:22] 
+=== Dataset: orgaccess ===
+[18:14:22]   {'name': 'orgaccess', 'task': 'access_control', 'n_triples': 1028, 'n_queries': 750, 'metadata_keys': ['context_schedule', 'n_test', 'n_positives', 'n_negatives', 'interleave_balanced']}
+[18:14:22]   building retriever (precompute=True) on 1028 triples, top_k=32, bidirectional=True ...
+[18:14:23]   retriever ready in 0.9s; entity_emb=(612, 384), edge_emb=(1028, 384)
+[18:14:23]   SKIP quest_kg__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:14:23]   SKIP quest_kg_llm__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:14:23]   SKIP vanilla_rag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:14:23]   SKIP graphrag__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:14:23]   SKIP tog1__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:14:23]   SKIP tog2__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:14:23]   SKIP cok__orgaccess__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:14:23] 
+=== Dataset: icews18 ===
+[18:14:28]   subsetting KG: 419013 -> 20000
+[18:14:28]   {'name': 'icews18', 'task': 'temporal_link_pred', 'n_triples': 20000, 'n_queries': 49545, 'metadata_keys': ['n_train', 'n_valid', 'n_test']}
+[18:14:28]   building retriever (precompute=True) on 20000 triples, top_k=32, bidirectional=False ...
+[18:14:34]   retriever ready in 5.3s; entity_emb=(5161, 384), edge_emb=(20000, 384)
+[18:14:34]   SKIP quest_kg__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:14:34]   SKIP quest_kg_llm__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:14:34]   SKIP vanilla_rag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:14:34]   SKIP graphrag__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:14:34]   SKIP tog1__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:14:34]   SKIP tog2__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:14:34]   SKIP cok__icews18__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:14:34] 
+=== Dataset: webqsp ===
+[18:16:13]   subsetting KG: 2277228 -> 20000
+[18:16:13]   {'name': 'webqsp', 'task': 'qa', 'n_triples': 20000, 'n_queries': 1628, 'metadata_keys': ['split', 'hf_source']}
+[18:16:13]   building retriever (precompute=True) on 20000 triples, top_k=128, bidirectional=True ...
+[18:16:22]   retriever ready in 8.9s; entity_emb=(8941, 384), edge_emb=(20000, 384)
+[18:16:22]   SKIP quest_kg__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:16:22]   RUN  quest_kg_llm__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[18:16:22] Loading LLM Qwen/Qwen2.5-1.5B-Instruct on CUDA ...
+[18:16:27]   LLM ready in 4.9s (mem ~2.97 GB)
+[18:17:07]     OK 39s  EM=0.040  F1=0.069  abst=0.00  lat=788ms
+[18:17:07]   SKIP vanilla_rag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:17:07]   SKIP graphrag__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:17:07]   SKIP tog1__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:17:07]   SKIP tog2__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:17:07]   SKIP cok__webqsp__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:17:08] 
+=== Dataset: cwq ===
+[18:21:34]   subsetting KG: 2294264 -> 20000
+[18:21:34]   {'name': 'cwq', 'task': 'qa', 'n_triples': 20000, 'n_queries': 3531, 'metadata_keys': ['split', 'hf_source']}
+[18:21:35]   building retriever (precompute=True) on 20000 triples, top_k=64, bidirectional=True ...
+[18:21:42]   retriever ready in 7.6s; entity_emb=(7277, 384), edge_emb=(20000, 384)
+[18:21:42]   SKIP quest_kg__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:21:42]   RUN  quest_kg_llm__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0
+[18:22:20]     OK 38s  EM=0.080  F1=0.102  abst=0.00  lat=752ms
+[18:22:20]   SKIP vanilla_rag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:22:20]   SKIP graphrag__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:22:20]   SKIP tog1__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:22:21]   SKIP tog2__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:22:21]   SKIP cok__cwq__local-1080ti__Qwen2.5-1.5B-Instruct__seed0 (already done)
+[18:22:21] 
+=== Final pivot ===
+[18:22:21] 
+Long-form table:
+      method   dataset   EM       F1  abst       lat_ms  n err
+    quest_kg orgaccess 0.94 0.940000   0.0    18.697164 50    
+quest_kg_llm orgaccess 0.94 0.940000   0.0    17.649196 50    
+ vanilla_rag orgaccess 0.16 0.160000   0.0  2402.744962 50    
+    graphrag orgaccess 0.64 0.640000   0.0  2523.727340 50    
+        tog1 orgaccess 0.50 0.500000   0.0 14090.536308 50    
+        tog2 orgaccess 0.56 0.560000   0.0 14779.149288 50    
+         cok orgaccess 0.56 0.560000   0.0 15200.907032 50    
+    quest_kg   icews18 0.00 0.000000   0.0    23.664878 50    
+quest_kg_llm   icews18 0.00 0.000000   0.0    21.907434 50    
+ vanilla_rag   icews18 0.02 0.020000   0.0  2380.457426 50    
+    graphrag   icews18 0.00 0.010000   0.0  2328.986158 50    
+        tog1   icews18 0.00 0.000000   0.0 11809.299924 50    
+        tog2   icews18 0.00 0.000000   0.0 13917.437604 50    
+         cok   icews18 0.00 0.000000   0.0 14057.638116 50    
+    quest_kg    webqsp 0.04 0.081852   0.0    70.612392 50    
+quest_kg_llm    webqsp 0.04 0.069167   0.0   787.775650 50    
+ vanilla_rag    webqsp 0.08 0.195522   0.0  2691.410602 50    
+    graphrag    webqsp 0.06 0.160286   0.0  2196.426444 50    
+        tog1    webqsp 0.00 0.111391   0.0 13305.131638 50    
+        tog2    webqsp 0.00 0.116582   0.0 13176.393714 50    
+         cok    webqsp 0.02 0.180816   0.0 14361.864404 50    
+    quest_kg       cwq 0.06 0.060000   0.0    49.969872 50    
+quest_kg_llm       cwq 0.08 0.102222   0.0   751.859318 50    
+ vanilla_rag       cwq 0.16 0.220861   0.0  2276.150656 50    
+    graphrag       cwq 0.18 0.256389   0.0  2568.619626 50    
+        tog1       cwq 0.14 0.202678   0.0 13796.537478 50    
+        tog2       cwq 0.16 0.231793   0.0 14316.889412 50    
+         cok       cwq 0.12 0.225964   0.0 14933.904466 50    
+[18:22:22] 
+EM pivot:
+dataset        cwq  icews18  orgaccess  webqsp
+method                                        
+cok           0.12     0.00       0.56    0.02
+graphrag      0.18     0.00       0.64    0.06
+quest_kg      0.06     0.00       0.94    0.04
+quest_kg_llm  0.08     0.00       0.94    0.04
+tog1          0.14     0.00       0.50    0.00
+tog2          0.16     0.00       0.56    0.00
+vanilla_rag   0.16     0.02       0.16    0.08
+[18:22:22] 
+Done. Results in: D:\PhD\CIKM_KG_QUEST\quest-kg-cikm2026\results
+[01:01:21] Importing deps...
+[01:01:40] torch=2.10.0+cu126, cuda=True
+[01:01:40] device: NVIDIA GeForce GTX 1080 Ti (11.0 GB)
+[01:01:40] Loading encoder sentence-transformers/all-MiniLM-L6-v2 ...
+[01:02:30]   encoder ready on cuda
+[01:02:30] 
+=== Dataset: orgaccess ===
+[01:02:31]   {'name': 'orgaccess', 'task': 'access_control', 'n_triples': 1028, 'n_queries': 750, 'metadata_keys': ['context_schedule', 'n_test', 'n_positives', 'n_negatives', 'interleave_balanced']}
+[01:02:31]   building retriever (precompute=True) on 1028 triples, top_k=32, bidirectional=True ...
+[01:02:33]   retriever ready in 2.3s; entity_emb=(612, 384), edge_emb=(1028, 384)
+[01:02:33]   evaluating 750 queries (limit=750)
+[01:02:33]   RUN  quest_kg__orgaccess__local-1080ti__Qwen2.5-3B-Instruct__seed0
+[01:02:47]     OK 14s  EM=0.933  F1=0.933  abst=0.00  lat=18ms
+[01:02:47]   RUN  quest_kg_llm__orgaccess__local-1080ti__Qwen2.5-3B-Instruct__seed0
+[01:02:50]     OK 2s  EM=0.933  F1=0.933  abst=0.00  lat=2ms
+[01:02:50]   RUN  vanilla_rag__orgaccess__local-1080ti__Qwen2.5-3B-Instruct__seed0
+[01:02:50] Loading LLM Qwen/Qwen2.5-3B-Instruct on CUDA ...
+[01:02:59]   LLM ready in 9.1s (mem ~5.84 GB)
+[01:33:25]     OK 1826s  EM=0.897  F1=0.897  abst=0.00  lat=2434ms
+[01:33:25]   RUN  graphrag__orgaccess__local-1080ti__Qwen2.5-3B-Instruct__seed0
+[02:13:42]     OK 2416s  EM=0.903  F1=0.903  abst=0.00  lat=3222ms
+[02:13:43]   RUN  tog1__orgaccess__local-1080ti__Qwen2.5-3B-Instruct__seed0
+[05:46:52]     OK 12789s  EM=0.848  F1=0.848  abst=0.00  lat=17052ms
+[05:46:53]   RUN  tog2__orgaccess__local-1080ti__Qwen2.5-3B-Instruct__seed0
+[09:31:49]     OK 13496s  EM=0.851  F1=0.851  abst=0.00  lat=17994ms
+[09:31:49]   RUN  cok__orgaccess__local-1080ti__Qwen2.5-3B-Instruct__seed0
